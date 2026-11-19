@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cbya0ke88cats"]
+
+[ext_resource type="Script" uid="uid://dxe2runaofvlm" path="res://ship/visuals/status_container.gd" id="1_e481n"]
+[ext_resource type="Texture2D" uid="uid://rcleboqpx8sp" path="res://visuals/evade.png" id="1_nuuen"]
+[ext_resource type="FontFile" uid="uid://p63aex43x361" path="res://fonts/Minecraft.ttf" id="2_kxddx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0nug"]
+bg_color = Color(0, 0.019607844, 0.15686275, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4862745, 0.5529412, 0.89411765, 1)
+
+[node name="StatusContainer" type="PanelContainer" unique_id=1093957035]
+theme_override_styles/panel = SubResource("StyleBoxFlat_c0nug")
+script = ExtResource("1_e481n")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1204036157]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_right = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1133472560]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=712172341]
+layout_mode = 2
+texture = ExtResource("1_nuuen")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1014226792]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 2)
+theme_override_fonts/font = ExtResource("2_kxddx")
+theme_override_font_sizes/font_size = 14
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1

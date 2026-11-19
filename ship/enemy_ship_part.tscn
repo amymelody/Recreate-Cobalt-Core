@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d4nfbdmvnxfuw"]
+
+[ext_resource type="Script" uid="uid://b01k28o077ku" path="res://ship/enemy_ship_part.gd" id="1_aysp8"]
+
+[node name="EnemyShipPart" type="Node2D" unique_id=246533013]
+script = ExtResource("1_aysp8")
+type = null
+local_pos = null

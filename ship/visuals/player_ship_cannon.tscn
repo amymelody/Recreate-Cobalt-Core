@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bsnt1ccqsldfy"]
+
+[node name="PlayerShipCannon" type="Polygon2D" unique_id=2146375530]
+color = Color(0.54497385, 0.5449744, 0.54497427, 1)
+polygon = PackedVector2Array(-24, 24, -24, -24, -7.9999847, -24, -7.9999847, -40, -12, -40, -12, -48.000004, 12.000008, -48.000004, 12.000008, -40, 8, -40, 8, -24, 24, -24, 24, 24)

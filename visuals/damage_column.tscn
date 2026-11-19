@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dacxxxkmsrs62"]
+
+[node name="DamageColumn" type="Polygon2D" unique_id=1230999304]
+z_index = -1
+color = Color(1, 0.22352941, 0.21176471, 0.3647059)
+polygon = PackedVector2Array(-24, -16, 24, -16, 24, 311.99997, -23.999996, 311.99997)

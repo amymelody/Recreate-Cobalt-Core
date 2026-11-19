@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://57vggd6q1j7j"]
+
+[ext_resource type="PackedScene" uid="uid://cpn0ju5vg2dg7" path="res://ship/visuals/enemy_ship_part.tscn" id="1_lr1yk"]
+[ext_resource type="PackedScene" uid="uid://coj05cqsa8wr" path="res://ship/visuals/enemy_ship_cannon.tscn" id="2_l68op"]
+[ext_resource type="PackedScene" uid="uid://b04j014linlwi" path="res://visuals/count_label_damage.tscn" id="3_l68op"]
+[ext_resource type="PackedScene" uid="uid://25r6e2c1hr3u" path="res://ship/visuals/enemy_ship_missile_bay.tscn" id="3_u731o"]
+[ext_resource type="PackedScene" uid="uid://dacxxxkmsrs62" path="res://visuals/damage_column.tscn" id="4_u731o"]
+[ext_resource type="Script" uid="uid://b1ec5twxbkne4" path="res://ship/player_ship.gd" id="6_icy5f"]
+[ext_resource type="PackedScene" uid="uid://brw8pqt2w5acp" path="res://ship/visuals/player_ship_part.tscn" id="7_fo7ma"]
+[ext_resource type="PackedScene" uid="uid://ux834u8kero3" path="res://ship/visuals/player_ship_missile_bay.tscn" id="8_ma42w"]
+[ext_resource type="PackedScene" uid="uid://bsnt1ccqsldfy" path="res://ship/visuals/player_ship_cannon.tscn" id="9_42xhb"]
+
+[node name="Mockup" type="Node2D" unique_id=1313476720]
+
+[node name="Ship" type="Node2D" parent="." unique_id=1133374421]
+position = Vector2(638, 178)
+
+[node name="Node2D" type="Node2D" parent="Ship" unique_id=1186674838]
+position = Vector2(-48, 0)
+
+[node name="EnemyShipPart" parent="Ship/Node2D" unique_id=1487799636 instance=ExtResource("1_lr1yk")]
+
+[node name="Cannon" type="Node2D" parent="Ship" unique_id=1653716998]
+
+[node name="EnemyShipCannon" parent="Ship/Cannon" unique_id=250197668 instance=ExtResource("2_l68op")]
+
+[node name="CountLabel_Damage" parent="Ship/Cannon" unique_id=1272514836 instance=ExtResource("3_l68op")]
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 60)
+theme_override_colors/font_color = Color(1, 0.22352941, 0.21176471, 1)
+
+[node name="DamageColumn" parent="Ship/Cannon" unique_id=1230999304 instance=ExtResource("4_u731o")]
+
+[node name="Node2D3" type="Node2D" parent="Ship" unique_id=1321357591]
+position = Vector2(48, 0)
+
+[node name="EnemyShipMissileBay" parent="Ship/Node2D3" unique_id=1222539026 instance=ExtResource("3_u731o")]
+
+[node name="PlayerShip" type="Node2D" parent="." unique_id=924392336]
+position = Vector2(638, 484)
+script = ExtResource("6_icy5f")
+
+[node name="PlayerShipPart3" parent="PlayerShip" unique_id=990349224 instance=ExtResource("7_fo7ma")]
+position = Vector2(-96, 0)
+
+[node name="PlayerShipMissileBay" parent="PlayerShip" unique_id=1935016474 instance=ExtResource("8_ma42w")]
+position = Vector2(-48, 0)
+
+[node name="PlayerShipCannon" parent="PlayerShip" unique_id=2146375530 instance=ExtResource("9_42xhb")]
+
+[node name="PlayerShipPart" parent="PlayerShip" unique_id=1930302770 instance=ExtResource("7_fo7ma")]
+position = Vector2(48, 0)
+
+[node name="PlayerShipPart2" parent="PlayerShip" unique_id=672827320 instance=ExtResource("7_fo7ma")]
+position = Vector2(96, 0)
+
+[node name="UI" type="Node2D" parent="PlayerShip" unique_id=1160218024]
+
+[node name="MoveIndicators" type="Node2D" parent="PlayerShip/UI" unique_id=489926163]
+metadata/_edit_lock_ = true
+
+[node name="Polygon2D" type="Polygon2D" parent="PlayerShip/UI/MoveIndicators" unique_id=170471409]
+position = Vector2(-230, 30)
+color = Color(0.4509804, 0.61960787, 0.9254902, 1)
+polygon = PackedVector2Array(0, 28.000002, 0, -64, -20, -64, -67.99999, -15.999999, -20, 28)
+
+[node name="Polygon2D2" type="Polygon2D" parent="PlayerShip/UI/MoveIndicators" unique_id=901045544]
+position = Vector2(230, 30)
+scale = Vector2(-1, 1)
+color = Color(0.4509804, 0.61960787, 0.9254902, 1)
+polygon = PackedVector2Array(0, 28.000002, 0, -64, -20, -64, -67.99999, -15.999999, -20, 28)
+
+[node name="Health" type="Node2D" parent="PlayerShip/UI" unique_id=649738462]
+position = Vector2(0, 15)
+
+[node name="Statuses" type="Node2D" parent="PlayerShip/UI" unique_id=1999962177]
+position = Vector2(0, 40)

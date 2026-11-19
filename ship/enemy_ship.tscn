@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dfhhbht0dpmqq"]
+
+[ext_resource type="Script" uid="uid://mch5ptpmw1d7" path="res://ship/enemy_ship.gd" id="1_hxqy0"]
+[ext_resource type="PackedScene" uid="uid://d4nfbdmvnxfuw" path="res://ship/enemy_ship_part.tscn" id="2_nqnkg"]
+[ext_resource type="PackedScene" uid="uid://duoj64napw03w" path="res://ship/ship_ui.tscn" id="3_do3lc"]
+
+[node name="EnemyShip" type="Node2D" unique_id=957264511]
+script = ExtResource("1_hxqy0")
+
+[node name="Wing1" parent="." unique_id=246533013 instance=ExtResource("2_nqnkg")]
+local_pos = -2
+
+[node name="Cockpit" parent="." unique_id=1157562513 instance=ExtResource("2_nqnkg")]
+local_pos = -1
+
+[node name="Cannon" parent="." unique_id=2113987531 instance=ExtResource("2_nqnkg")]
+part_type = 1
+local_pos = 0
+
+[node name="MissileBay" parent="." unique_id=2041350449 instance=ExtResource("2_nqnkg")]
+part_type = 2
+local_pos = 1
+
+[node name="Wing2" parent="." unique_id=155885137 instance=ExtResource("2_nqnkg")]
+local_pos = 2
+
+[node name="ShipUI" parent="." unique_id=883259421 instance=ExtResource("3_do3lc")]

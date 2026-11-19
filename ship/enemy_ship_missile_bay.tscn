@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dwdtkqe8l1k8l"]
+
+[ext_resource type="Script" uid="uid://drfeiofatm7qr" path="res://ship/ship_part.gd" id="1_f8tga"]
+[ext_resource type="PackedScene" uid="uid://25r6e2c1hr3u" path="res://ship/visuals/enemy_ship_missile_bay.tscn" id="2_5nw21"]
+
+[node name="EnemyShipMissileBay" type="Node2D" unique_id=147657887]
+script = ExtResource("1_f8tga")
+type = 2
+
+[node name="EnemyShipMissileBay" parent="." unique_id=1222539026 instance=ExtResource("2_5nw21")]

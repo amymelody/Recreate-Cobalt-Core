@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b8k1iylhp3iun"]
+
+[ext_resource type="Script" uid="uid://drfeiofatm7qr" path="res://ship/ship_part.gd" id="1_43l2i"]
+[ext_resource type="PackedScene" uid="uid://bsnt1ccqsldfy" path="res://ship/visuals/player_ship_cannon.tscn" id="2_25v4l"]
+
+[node name="PlayerShipCannon" type="Node2D" unique_id=273468444]
+script = ExtResource("1_43l2i")
+type = 1
+
+[node name="PlayerShipCannon" parent="." unique_id=2146375530 instance=ExtResource("2_25v4l")]

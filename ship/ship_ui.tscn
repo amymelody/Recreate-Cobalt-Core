@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://duoj64napw03w"]
+
+[ext_resource type="Script" uid="uid://bysolqp61oemi" path="res://ship/ship_ui.gd" id="1_w4cuu"]
+
+[node name="ShipUI" type="Node2D" unique_id=883259421]
+script = ExtResource("1_w4cuu")
+
+[node name="MoveIndicators" type="Node2D" parent="." unique_id=719820397]
+metadata/_edit_lock_ = true
+
+[node name="Polygon2D" type="Polygon2D" parent="MoveIndicators" unique_id=666191062]
+position = Vector2(-230, 30)
+color = Color(0.4509804, 0.61960787, 0.9254902, 1)
+polygon = PackedVector2Array(0, 28.000002, 0, -64, -20, -64, -67.99999, -15.999999, -20, 28)
+
+[node name="Polygon2D2" type="Polygon2D" parent="MoveIndicators" unique_id=1031618140]
+position = Vector2(230, 30)
+scale = Vector2(-1, 1)
+color = Color(0.4509804, 0.61960787, 0.9254902, 1)
+polygon = PackedVector2Array(0, 28.000002, 0, -64, -20, -64, -67.99999, -15.999999, -20, 28)
+
+[node name="Health" type="Node2D" parent="." unique_id=924037239]
+position = Vector2(0, 15)
+
+[node name="Statuses" type="Node2D" parent="." unique_id=337469961]
+position = Vector2(0, 40)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Statuses" unique_id=1767217830]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -9.0
+offset_right = 9.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2

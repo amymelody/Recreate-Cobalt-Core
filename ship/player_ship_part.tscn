@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bxu4wyxo5kpo7"]
+
+[ext_resource type="Script" uid="uid://drfeiofatm7qr" path="res://ship/ship_part.gd" id="1_n6aic"]
+
+[node name="PlayerShipPart" type="Node2D" unique_id=246533013]
+script = ExtResource("1_n6aic")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c1c36cxuq2r47"]
+
+[ext_resource type="Script" uid="uid://b1ec5twxbkne4" path="res://ship/player_ship.gd" id="1_wbtlb"]
+[ext_resource type="PackedScene" uid="uid://bxu4wyxo5kpo7" path="res://ship/player_ship_part.tscn" id="2_j1bp7"]
+[ext_resource type="PackedScene" uid="uid://duoj64napw03w" path="res://ship/ship_ui.tscn" id="3_7y3cy"]
+
+[node name="PlayerShip" type="Node2D" unique_id=924392336]
+script = ExtResource("1_wbtlb")
+
+[node name="Wing1" parent="." unique_id=246533013 instance=ExtResource("2_j1bp7")]
+local_pos = -2
+
+[node name="MissileBay" parent="." unique_id=1609116014 instance=ExtResource("2_j1bp7")]
+part_type = 2
+local_pos = -1
+
+[node name="Cannon" parent="." unique_id=1428114061 instance=ExtResource("2_j1bp7")]
+part_type = 1
+
+[node name="Cockpit" parent="." unique_id=1176698989 instance=ExtResource("2_j1bp7")]
+local_pos = 1
+
+[node name="Wing2" parent="." unique_id=1430434125 instance=ExtResource("2_j1bp7")]
+local_pos = 2
+
+[node name="ShipUI" parent="." unique_id=883259421 instance=ExtResource("3_7y3cy")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1835123096]
+offset = Vector2(0, -60)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
