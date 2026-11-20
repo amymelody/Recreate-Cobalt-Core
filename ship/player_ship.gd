@@ -8,7 +8,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Player.fight_input_enabled:
-		var evade = _statuses.get(Status.Type.EVADE, 0)
+		var evade = get_evade()
 		if evade > 0:
 			if Input.is_action_just_pressed('move_left') && move_left():
 				set_status(Status.Type.EVADE, evade - 1)

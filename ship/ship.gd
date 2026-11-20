@@ -33,6 +33,12 @@ func set_status(status: Status.Type, amount: int):
 func is_dead() -> bool:
 	return _hull <= 0
 
+func get_evade() -> int:
+	return _statuses.get(Status.Type.EVADE, 0)
+
+func get_powerdrive() -> int:
+	return _statuses.get(Status.Type.POWERDRIVE, 0)
+
 var parts: Array[ShipPart]
 var attack_target_ship: Ship
 var animation_player: AnimationPlayer

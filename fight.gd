@@ -37,7 +37,7 @@ func _on_enemy_ship_finished_start_turn() -> void:
 func enable_input(enabled: bool):
 	Player.fight_input_enabled = enabled
 	# force refresh of move indicators
-	$PlayerShip.set_status(Status.Type.EVADE, $PlayerShip._statuses.get(Status.Type.EVADE, 0))
+	$PlayerShip.set_status(Status.Type.EVADE, $PlayerShip.get_evade())
 
 func draw_cards(amount: int):
 	pass
