@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Constants="*uid://bmomgdsj7iquu"
 Player="*uid://cd48sjf5sgxr3"
+Status="*uid://br875ypavin73"
 
 [display]
 

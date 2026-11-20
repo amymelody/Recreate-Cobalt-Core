@@ -16,7 +16,7 @@ func _ready() -> void:
 	
 	# init player shield and evade
 	$PlayerShip.set_shield(min(init_shield, $PlayerShip.max_shield))
-	$PlayerShip.set_evade(init_evade)
+	$PlayerShip.set_status(Status.Type.EVADE, init_evade)
 	
 	#start first turn
 	turn_count = 0
@@ -37,7 +37,7 @@ func _on_enemy_ship_finished_start_turn() -> void:
 func enable_input(enabled: bool):
 	Player.fight_input_enabled = enabled
 	# force refresh of move indicators
-	$PlayerShip.set_evade($PlayerShip._evade)
+	$PlayerShip.set_status(Status.Type.EVADE, $PlayerShip._statuses.get(Status.Type.EVADE, 0))
 
 func draw_cards(amount: int):
 	pass

@@ -4,6 +4,7 @@ extends Node2D
 signal hull_changed(amount: int)
 signal shield_changed(amount: int)
 signal temp_shield_changed(amount: int)
+signal status_changed(status: Status.Type, amount: int)
 
 @export var max_hull := 12
 @export var max_shield := 4
@@ -11,6 +12,7 @@ signal temp_shield_changed(amount: int)
 var _hull: int
 var _shield: int
 var _temp_shield: int
+var _statuses: Dictionary[Status.Type, int]
 
 func set_hull(amount: int):
 	_hull = mini(amount, max_hull)
@@ -23,6 +25,10 @@ func set_shield(amount: int):
 func set_temp_shield(amount: int):
 	_temp_shield = amount
 	temp_shield_changed.emit(_temp_shield)
+
+func set_status(status: Status.Type, amount: int):
+	_statuses[status] = amount
+	status_changed.emit(status, amount)
 
 func is_dead() -> bool:
 	return _hull <= 0

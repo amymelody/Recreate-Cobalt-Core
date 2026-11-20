@@ -3,7 +3,6 @@ extends Node2D
 static var hull_rect_scene: PackedScene = load("res://ship/visuals/hull_rect.tscn")
 static var shield_rect_scene: PackedScene = load("res://ship/visuals/shield_rect.tscn")
 static var status_container_scene: PackedScene = load("res://ship/visuals/status_container.tscn")
-static var evade_icon: Texture2D = load("res://visuals/evade.png")
 
 var ship: Ship
 var is_player: bool
@@ -26,16 +25,15 @@ func init_from_ship(in_ship: Ship):
 	ship.connect('shield_changed', _on_shield_changed)
 	_on_temp_shield_changed(ship._temp_shield)
 	ship.connect('temp_shield_changed', _on_temp_shield_changed)
+	ship.connect('status_changed', _on_status_changed)
 	if is_player:
-		_on_evade_changed(ship._evade)
-		ship.connect('evade_changed', _on_evade_changed)
 		$Health.position[1] = Constants.PLAYER_SHIP_HEALTH_Y_POS
 		$Statuses.position[1] = Constants.PLAYER_SHIP_STATUS_Y_POS
 	else:
-		$MoveIndicators.visible = false
 		$Health.position[1] = Constants.ENEMY_SHIP_HEALTH_Y_POS
 		$Statuses.position[1] = Constants.ENEMY_SHIP_STATUS_Y_POS
 	
+	$MoveIndicators.visible = false
 	hull_container = $Health/HBoxContainer/HullPanelContainer/MarginContainer/HBoxContainer
 	shield_container = $Health/HBoxContainer/ShieldPanelContainer/MarginContainer/HBoxContainer
 	for i in ship.max_hull:
@@ -90,16 +88,20 @@ func _on_temp_shield_changed(amount: int):
 	
 	temp_shield = amount
 
-var evade_status_container: Node = null
+var status_containers: Dictionary[Status.Type, StatusContainer]
 
-func _on_evade_changed(amount: int):
-	$MoveIndicators.visible = is_player && (amount > 0) && Player.fight_input_enabled
+func _on_status_changed(status: Status.Type, amount: int):
+	var status_container: StatusContainer = status_containers.get(status)
 	if amount > 0:
-		if evade_status_container == null:
-			evade_status_container = status_container_scene.instantiate()
-			$Statuses/HBoxContainer.add_child(evade_status_container)
-			evade_status_container.set_icon(evade_icon)
-		evade_status_container.set_amount(amount)
-	elif evade_status_container != null:
-		evade_status_container.queue_free()
-		evade_status_container = null
+		if status_container == null:
+			status_container = status_container_scene.instantiate()
+			$Statuses/HBoxContainer.add_child(status_container)
+			status_containers[status] = status_container
+			status_container.set_icon(Status.get_icon(status))
+		status_container.set_amount(amount)
+	elif status_container != null:
+		status_container.queue_free()
+		status_containers.erase(status)
+	
+	if status == Status.Type.EVADE:
+		$MoveIndicators.visible = is_player && (amount > 0) && Player.fight_input_enabled

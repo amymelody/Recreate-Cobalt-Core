@@ -1,3 +1,4 @@
+class_name StatusContainer
 extends PanelContainer
 
 func set_icon(icon: Texture2D):
