@@ -13,6 +13,7 @@ static var pos_label_scene: PackedScene = load("res://ship/visuals/pos_label.tsc
 
 @export var part_type: PartType
 @export var local_pos: int
+@export var debug_pos_label: bool
 
 var _global_pos: int
 var pos_label: Label
@@ -22,7 +23,10 @@ var animation_player: AnimationPlayer
 func set_global_pos(pos: int):
 	_global_pos = pos
 	global_pos_changed.emit(pos)
-	pos_label.text = str(pos)
+	if debug_pos_label:
+		pos_label.text = str(pos)
+	else:
+		pos_label.text = ""
 
 func _ready() -> void:
 	instantiate_part_visual()

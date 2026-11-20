@@ -13,16 +13,16 @@ var _shield: int
 var _temp_shield: int
 
 func set_hull(amount: int):
-	_hull = amount
-	hull_changed.emit(amount)
+	_hull = mini(amount, max_hull)
+	hull_changed.emit(_hull)
 
 func set_shield(amount: int):
-	_shield = amount
-	shield_changed.emit(amount)
+	_shield = mini(amount, max_shield)
+	shield_changed.emit(_shield)
 
 func set_temp_shield(amount: int):
 	_temp_shield = amount
-	temp_shield_changed.emit(amount)
+	temp_shield_changed.emit(_temp_shield)
 
 func is_dead() -> bool:
 	return _hull <= 0

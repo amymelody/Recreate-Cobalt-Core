@@ -13,3 +13,10 @@ static var HULL_MISSING_COLOR := Color.hex(0x450f38ff)
 static var SHIELD_COLOR := Color.hex(0x75bef6ff)
 static var SHIELD_MISSING_COLOR := Color.hex(0x1b2e51ff)
 static var TEMP_SHIELD_COLOR := Color.hex(0xf16cf9ff)
+
+const PLAYER_SHIP_HEALTH_Y_POS := 10
+const PLAYER_SHIP_STATUS_Y_POS := 35
+const ENEMY_SHIP_HEALTH_Y_POS := -10
+const ENEMY_SHIP_STATUS_Y_POS := -35
+
+const INTENT_Y_POS := 10

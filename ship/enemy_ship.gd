@@ -43,11 +43,12 @@ func _on_move_tween_finished():
 	move_to_target()
 
 func set_intents():
-	# simple pattern alternating between attack and shield
+	# simple pattern alternating between attack and shield+buff
 	if turn_pattern == 1:
 		$Parts/Cannon.set_intent(EnemyShipPart.IntentType.ATTACK, 2)
 	else:
 		$Parts/MissileBay.set_intent(EnemyShipPart.IntentType.SHIELD, 2)
+		$Parts/Cockpit.set_intent(EnemyShipPart.IntentType.POWERDRIVE, 1)
 
 	finished_start_turn.emit()
 
@@ -66,14 +67,21 @@ func _process(_delta: float) -> void:
 			next_intent_trigger_index = -1
 			finished_end_turn.emit()
 		else:
-			var part = parts[next_intent_trigger_index]
-			match part._intent_type:
-				EnemyShipPart.IntentType.ATTACK:
-					start_attack(part, part._intent_amount)
-				_:
-					next_intent_trigger_index += 1
-					trigger_next_intent = true
-			part.clear_intent()
+			trigger_intent(parts[next_intent_trigger_index])
+
+func trigger_intent(part: EnemyShipPart):
+	match part._intent_type:
+		EnemyShipPart.IntentType.SHIELD:
+			set_shield(_shield + part._intent_amount)
+	
+	match part._intent_type:
+		EnemyShipPart.IntentType.ATTACK:
+			start_attack(part, part._intent_amount)
+		_:
+			next_intent_trigger_index += 1
+			trigger_next_intent = true
+	
+	part.clear_intent()
 
 func _on_attack_completed(target_dead: bool):
 	trigger_next_intent = true

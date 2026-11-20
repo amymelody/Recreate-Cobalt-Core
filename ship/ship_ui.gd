@@ -29,8 +29,12 @@ func init_from_ship(in_ship: Ship):
 	if is_player:
 		_on_evade_changed(ship._evade)
 		ship.connect('evade_changed', _on_evade_changed)
+		$Health.position[1] = Constants.PLAYER_SHIP_HEALTH_Y_POS
+		$Statuses.position[1] = Constants.PLAYER_SHIP_STATUS_Y_POS
 	else:
 		$MoveIndicators.visible = false
+		$Health.position[1] = Constants.ENEMY_SHIP_HEALTH_Y_POS
+		$Statuses.position[1] = Constants.ENEMY_SHIP_STATUS_Y_POS
 	
 	hull_container = $Health/HBoxContainer/HullPanelContainer/MarginContainer/HBoxContainer
 	shield_container = $Health/HBoxContainer/ShieldPanelContainer/MarginContainer/HBoxContainer

@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://cpn0ju5vg2dg7" path="res://ship/visuals/enemy_ship_part.tscn" id="1_lr1yk"]
 [ext_resource type="PackedScene" uid="uid://coj05cqsa8wr" path="res://ship/visuals/enemy_ship_cannon.tscn" id="2_l68op"]
+[ext_resource type="PackedScene" uid="uid://bnbeden56f2x8" path="res://visuals/intents/buff_intent.tscn" id="2_ma42w"]
 [ext_resource type="PackedScene" uid="uid://b04j014linlwi" path="res://visuals/count_label_damage.tscn" id="3_l68op"]
 [ext_resource type="PackedScene" uid="uid://25r6e2c1hr3u" path="res://ship/visuals/enemy_ship_missile_bay.tscn" id="3_u731o"]
 [ext_resource type="PackedScene" uid="uid://dacxxxkmsrs62" path="res://visuals/damage_column.tscn" id="4_u731o"]
 [ext_resource type="Script" uid="uid://b1ec5twxbkne4" path="res://ship/player_ship.gd" id="6_icy5f"]
+[ext_resource type="PackedScene" uid="uid://cv6ft02efc1f" path="res://visuals/intents/shield_intent.tscn" id="7_42xhb"]
 [ext_resource type="PackedScene" uid="uid://brw8pqt2w5acp" path="res://ship/visuals/player_ship_part.tscn" id="7_fo7ma"]
 [ext_resource type="PackedScene" uid="uid://ux834u8kero3" path="res://ship/visuals/player_ship_missile_bay.tscn" id="8_ma42w"]
 [ext_resource type="PackedScene" uid="uid://bsnt1ccqsldfy" path="res://ship/visuals/player_ship_cannon.tscn" id="9_42xhb"]
@@ -19,6 +21,9 @@ position = Vector2(638, 178)
 position = Vector2(-48, 0)
 
 [node name="EnemyShipPart" parent="Ship/Node2D" unique_id=1487799636 instance=ExtResource("1_lr1yk")]
+
+[node name="BuffIntent" parent="Ship/Node2D" unique_id=1775548280 instance=ExtResource("2_ma42w")]
+position = Vector2(0, 10)
 
 [node name="Cannon" type="Node2D" parent="Ship" unique_id=1653716998]
 
@@ -35,6 +40,9 @@ theme_override_colors/font_color = Color(1, 0.22352941, 0.21176471, 1)
 position = Vector2(48, 0)
 
 [node name="EnemyShipMissileBay" parent="Ship/Node2D3" unique_id=1222539026 instance=ExtResource("3_u731o")]
+
+[node name="ShieldIntent" parent="Ship/Node2D3" unique_id=929135998 instance=ExtResource("7_42xhb")]
+position = Vector2(0, 10)
 
 [node name="PlayerShip" type="Node2D" parent="." unique_id=924392336]
 position = Vector2(638, 484)

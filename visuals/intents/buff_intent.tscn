@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bnbeden56f2x8"]
+
+[node name="BuffIntent" type="Polygon2D" unique_id=1775548280]
+color = Color(0.047058824, 0.84313726, 0.5254902, 1)
+polygon = PackedVector2Array(-4, 8, -4, 0, -8, 0, 0, -8, 8, 0, 4.000004, 0, 4.000004, 8)

@@ -27,6 +27,7 @@ _data = {
 
 [node name="EnemyShip" type="Node2D" unique_id=957264511]
 script = ExtResource("1_hxqy0")
+initial_shield = 1
 
 [node name="Parts" type="Node2D" parent="." unique_id=1170561383]
 
