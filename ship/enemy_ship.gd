@@ -2,6 +2,7 @@ class_name EnemyShip
 extends Ship
 
 signal finished_start_turn
+signal finished_end_turn
 
 @export var initial_shield := 4
 
@@ -23,9 +24,8 @@ func start_turn(turn: int):
 		set_intents()
 
 func move_to_player():
-	var player_ship: PlayerShip = get_tree().get_first_node_in_group('player')
-	target_pos = player_ship.parts[move_rng.randi_range(0, player_ship.parts.size() - 1)]._global_pos
-	cannon_pos = $Cannon._global_pos
+	target_pos = attack_target_ship.parts[move_rng.randi_range(0, attack_target_ship.parts.size() - 1)]._global_pos
+	cannon_pos = $Parts/Cannon._global_pos
 	move_to_target()
 
 func move_to_target():
@@ -45,8 +45,36 @@ func _on_move_tween_finished():
 func set_intents():
 	# simple pattern alternating between attack and shield
 	if turn_pattern == 1:
-		$Cannon.set_intent(EnemyShipPart.IntentType.ATTACK, 2)
+		$Parts/Cannon.set_intent(EnemyShipPart.IntentType.ATTACK, 2)
 	else:
-		$MissileBay.set_intent(EnemyShipPart.IntentType.SHIELD, 2)
+		$Parts/MissileBay.set_intent(EnemyShipPart.IntentType.SHIELD, 2)
 
 	finished_start_turn.emit()
+
+var next_intent_trigger_index := -1
+var trigger_next_intent := false
+
+func end_turn():
+	# perform each intent from left to right
+	next_intent_trigger_index = 0
+	trigger_next_intent = true
+
+func _process(_delta: float) -> void:
+	if trigger_next_intent && next_intent_trigger_index >= 0:
+		trigger_next_intent = false
+		if next_intent_trigger_index >= parts.size():
+			next_intent_trigger_index = -1
+			finished_end_turn.emit()
+		else:
+			var part = parts[next_intent_trigger_index]
+			match part._intent_type:
+				EnemyShipPart.IntentType.ATTACK:
+					start_attack(part, part._intent_amount)
+				_:
+					next_intent_trigger_index += 1
+					trigger_next_intent = true
+			part.clear_intent()
+
+func _on_attack_completed():
+	next_intent_trigger_index += 1
+	trigger_next_intent = true

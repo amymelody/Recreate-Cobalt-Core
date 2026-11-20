@@ -18,9 +18,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Player.fight_input_enabled:
 		if _evade > 0:
-			if Input.is_action_just_pressed('move_left'):
-				move_left()
+			if Input.is_action_just_pressed('move_left') && move_left():
 				set_evade(_evade - 1)
-			elif Input.is_action_just_pressed('move_right'):
-				move_right()
+			elif Input.is_action_just_pressed('move_right') && move_right():
 				set_evade(_evade - 1)

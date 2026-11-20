@@ -8,10 +8,11 @@
 script = ExtResource("1_4jl1m")
 init_evade = 11
 
-[node name="EnemyShip" parent="." unique_id=957264511 instance=ExtResource("2_m6wut")]
+[node name="EnemyShip" parent="." unique_id=957264511 groups=["enemy"] instance=ExtResource("2_m6wut")]
 position = Vector2(640, 119)
 
 [node name="PlayerShip" parent="." unique_id=924392336 groups=["player"] instance=ExtResource("1_3mnov")]
 position = Vector2(640, 441)
 
+[connection signal="finished_end_turn" from="EnemyShip" to="." method="_on_enemy_ship_finished_end_turn"]
 [connection signal="finished_start_turn" from="EnemyShip" to="." method="_on_enemy_ship_finished_start_turn"]

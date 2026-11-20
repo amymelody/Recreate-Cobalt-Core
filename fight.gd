@@ -44,4 +44,20 @@ func draw_cards(amount: int):
 	
 func _process(_delta) -> void:
 	# check for end turn input
-	pass
+	if Input.is_action_just_pressed("end_turn"):
+		end_turn()
+
+func end_turn():
+	# for each card in hand, move it to the discard pile
+	
+	$EnemyShip.end_turn()
+
+func _on_enemy_ship_finished_end_turn() -> void:
+	# if player hull reaches 0, the run ends
+	
+	# clear player and enemy temp shield
+	$PlayerShip.set_temp_shield(0)
+	$EnemyShip.set_temp_shield(0)
+	
+	# go to next turn
+	start_turn()

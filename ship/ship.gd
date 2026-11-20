@@ -11,8 +11,6 @@ signal temp_shield_changed(amount: int)
 var _hull: int
 var _shield: int
 var _temp_shield: int
-var parts: Array[ShipPart]
-var move_tween: Tween
 
 func set_hull(amount: int):
 	_hull = amount
@@ -26,32 +24,58 @@ func set_temp_shield(amount: int):
 	_temp_shield = amount
 	temp_shield_changed.emit(amount)
 
+var parts: Array[ShipPart]
+var attack_target_ship: Ship
+var animation_player: AnimationPlayer
+
+func sort_parts(a: ShipPart, b: ShipPart) -> bool:
+	if a._global_pos < b._global_pos:
+		return true
+	return false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$ShipUI.init_from_ship(self)
+	var player_ship: Ship = get_tree().get_first_node_in_group('player')
+	var enemy_ship: Ship = get_tree().get_first_node_in_group('enemy')
+	if player_ship == self:
+		attack_target_ship = enemy_ship
+	else:
+		attack_target_ship = player_ship
+
+	attack_target_ship.connect("take_damage_finished", _on_target_take_damage_finished)
+	animation_player = $AnimationPlayer
+	animation_player.connect("animation_finished", _on_animation_finished)
 	set_temp_shield(0)
 	parts.clear()
-	for child in get_children():
+	for child in $Parts.get_children():
 		if child is ShipPart:
 			parts.append(child)
 			child.set_global_pos(child.local_pos)
 			child.position = Vector2(child.local_pos * Constants.SHIP_PART_SPACING, 0)
+			child.connect("attack_anim_finished", _on_attack_anim_finished)
+	
+	parts.sort_custom(sort_parts)
 
-func move_left():
+var move_tween: Tween
+
+func move_left() -> bool:
 	if move_tween != null && move_tween.is_running():
-		return
+		return false
 	
 	tween_to_position(position[0] - Constants.SHIP_PART_SPACING)
 	for part in parts:
 		part.set_global_pos(part._global_pos - 1)
+	return true
 
-func move_right():
+func move_right() -> bool:
 	if move_tween != null && move_tween.is_running():
-		return
+		return false
 	
 	tween_to_position(position[0] + Constants.SHIP_PART_SPACING)
 	for part in parts:
 		part.set_global_pos(part._global_pos + 1)
+	return true
 
 func tween_to_position(pos_x: float):
 	move_tween = create_tween()
@@ -62,3 +86,44 @@ func tween_to_position(pos_x: float):
 
 func _on_move_tween_finished():
 	pass
+
+var attacking_source_part: ShipPart
+var attacking_damage: int
+
+func start_attack(source_part: ShipPart, damage: int):
+	if attacking_source_part != null:
+		return
+	
+	attacking_source_part = source_part
+	attacking_damage = damage
+	if source_part.animation_player != null:
+		source_part.animation_player.play(Constants.CANNON_FIRE_ANIM_NAME)
+	else:
+		complete_attack()
+
+func _on_attack_anim_finished():
+	complete_attack()
+
+func complete_attack():
+	if attacking_source_part != null:
+		attack_target_ship.take_damage(attacking_source_part._global_pos, attacking_damage)
+
+func _on_target_take_damage_finished():
+	attacking_source_part = null
+	_on_attack_completed()
+
+func _on_attack_completed():
+	pass
+
+signal take_damage_finished
+
+func take_damage(hit_pos: int, damage: int):
+	# check if the attack missed
+	
+	# first hit temp shield, then shield, then hull
+	
+	animation_player.play(Constants.SHIP_HIT_ANIM_NAME)
+
+func _on_animation_finished(anim_name: StringName):
+	if anim_name == Constants.SHIP_HIT_ANIM_NAME:
+		take_damage_finished.emit()
