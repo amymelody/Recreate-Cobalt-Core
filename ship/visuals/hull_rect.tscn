@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://de5fciva46gam"]
+
+[node name="HullRect" type="ColorRect" unique_id=264101475]
+custom_minimum_size = Vector2(8, 0)
+color = Color(0.972549, 0.22352941, 0.33333334, 1)

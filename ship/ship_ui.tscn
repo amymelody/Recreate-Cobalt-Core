@@ -2,6 +2,21 @@
 
 [ext_resource type="Script" uid="uid://bysolqp61oemi" path="res://ship/ship_ui.gd" id="1_w4cuu"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0nug"]
+bg_color = Color(0.047058824, 0.08627451, 0.20784314, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6784314, 0.79607844, 0.9019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6nakb"]
+bg_color = Color(0.047058824, 0.08627451, 0.20784314, 1)
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6784314, 0.79607844, 0.9019608, 1)
+
 [node name="ShipUI" type="Node2D" unique_id=883259421]
 script = ExtResource("1_w4cuu")
 
@@ -20,10 +35,57 @@ color = Color(0.4509804, 0.61960787, 0.9254902, 1)
 polygon = PackedVector2Array(0, 28.000002, 0, -64, -20, -64, -67.99999, -15.999999, -20, 28)
 
 [node name="Health" type="Node2D" parent="." unique_id=924037239]
-position = Vector2(0, 15)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Health" unique_id=833005776]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -9.0
+offset_right = 38.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="HullPanelContainer" type="PanelContainer" parent="Health/HBoxContainer" unique_id=285395734]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c0nug")
+
+[node name="MarginContainer" type="MarginContainer" parent="Health/HBoxContainer/HullPanelContainer" unique_id=607955057]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Health/HBoxContainer/HullPanelContainer/MarginContainer" unique_id=2128792236]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ShieldPanelContainer" type="PanelContainer" parent="Health/HBoxContainer" unique_id=1985293431]
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-2, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6nakb")
+
+[node name="MarginContainer" type="MarginContainer" parent="Health/HBoxContainer/ShieldPanelContainer" unique_id=637953760]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Health/HBoxContainer/ShieldPanelContainer/MarginContainer" unique_id=894987015]
+layout_mode = 2
+theme_override_constants/separation = 2
 
 [node name="Statuses" type="Node2D" parent="." unique_id=337469961]
-position = Vector2(0, 40)
+position = Vector2(0, 30)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Statuses" unique_id=1767217830]
 anchors_preset = 8
