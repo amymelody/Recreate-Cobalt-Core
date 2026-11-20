@@ -24,6 +24,9 @@ func set_temp_shield(amount: int):
 	_temp_shield = amount
 	temp_shield_changed.emit(amount)
 
+func is_dead() -> bool:
+	return _hull <= 0
+
 var parts: Array[ShipPart]
 var attack_target_ship: Ship
 var animation_player: AnimationPlayer
@@ -108,22 +111,37 @@ func complete_attack():
 	if attacking_source_part != null:
 		attack_target_ship.take_damage(attacking_source_part._global_pos, attacking_damage)
 
-func _on_target_take_damage_finished():
+func _on_target_take_damage_finished(dead: bool):
 	attacking_source_part = null
-	_on_attack_completed()
+	_on_attack_completed(dead)
 
-func _on_attack_completed():
+func _on_attack_completed(target_dead: bool):
 	pass
 
-signal take_damage_finished
+signal take_damage_finished(dead: bool)
 
 func take_damage(hit_pos: int, damage: int):
-	# check if the attack missed
+	# check which part was hit, if any
+	var hit_part: ShipPart = null
+	for part in parts:
+		if part._global_pos == hit_pos:
+			hit_part = part
+			break
 	
 	# first hit temp shield, then shield, then hull
-	
-	animation_player.play(Constants.SHIP_HIT_ANIM_NAME)
+	if hit_part != null:
+		var temp_dmg_taken = mini(_temp_shield, damage)
+		set_temp_shield(_temp_shield - temp_dmg_taken)
+		damage -= temp_dmg_taken
+		var shield_dmg_taken = mini(_shield, damage)
+		set_shield(_shield - shield_dmg_taken)
+		damage -= shield_dmg_taken
+		var hull_dmg_taken = mini(_hull, damage)
+		set_hull(_hull - hull_dmg_taken)
+		animation_player.play(Constants.SHIP_HIT_ANIM_NAME)
+	else:
+		take_damage_finished.emit(false)
 
 func _on_animation_finished(anim_name: StringName):
 	if anim_name == Constants.SHIP_HIT_ANIM_NAME:
-		take_damage_finished.emit()
+		take_damage_finished.emit(is_dead())

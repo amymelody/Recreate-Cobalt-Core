@@ -48,6 +48,8 @@ func _process(_delta) -> void:
 		end_turn()
 
 func end_turn():
+	enable_input(false)
+	
 	# for each card in hand, move it to the discard pile
 	
 	$EnemyShip.end_turn()

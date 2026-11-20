@@ -75,6 +75,10 @@ func _process(_delta: float) -> void:
 					trigger_next_intent = true
 			part.clear_intent()
 
-func _on_attack_completed():
-	next_intent_trigger_index += 1
+func _on_attack_completed(target_dead: bool):
 	trigger_next_intent = true
+	# if target died, force end of turn
+	if target_dead:
+		next_intent_trigger_index = parts.size()
+	else:
+		next_intent_trigger_index += 1
