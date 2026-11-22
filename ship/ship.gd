@@ -58,7 +58,6 @@ func _ready() -> void:
 	else:
 		attack_target_ship = player_ship
 
-	attack_target_ship.connect("take_damage_finished", _on_target_take_damage_finished)
 	animation_player = $AnimationPlayer
 	animation_player.connect("animation_finished", _on_animation_finished)
 	set_temp_shield(0)
@@ -68,7 +67,6 @@ func _ready() -> void:
 			parts.append(child)
 			child.set_global_pos(child.local_pos)
 			child.position = Vector2(child.local_pos * Constants.SHIP_PART_SPACING, 0)
-			child.connect("attack_anim_finished", _on_attack_anim_finished)
 	
 	parts.sort_custom(sort_parts)
 
@@ -102,35 +100,7 @@ func tween_to_position(pos_x: float):
 func _on_move_tween_finished():
 	pass
 
-var attacking_source_part: ShipPart
-var attacking_damage: int
-
-func start_attack(source_part: ShipPart, damage: int):
-	if attacking_source_part != null:
-		return
-	
-	attacking_source_part = source_part
-	attacking_damage = damage
-	if source_part.animation_player != null:
-		source_part.animation_player.play(Constants.CANNON_FIRE_ANIM_NAME)
-	else:
-		complete_attack()
-
-func _on_attack_anim_finished():
-	complete_attack()
-
-func complete_attack():
-	if attacking_source_part != null:
-		attack_target_ship.take_damage(attacking_source_part._global_pos, attacking_damage)
-
-func _on_target_take_damage_finished(dead: bool):
-	attacking_source_part = null
-	_on_attack_completed(dead)
-
-func _on_attack_completed(target_dead: bool):
-	pass
-
-signal take_damage_finished(dead: bool)
+signal take_damage_finished
 
 func take_damage(hit_pos: int, damage: int):
 	# check which part was hit, if any
@@ -152,8 +122,8 @@ func take_damage(hit_pos: int, damage: int):
 		set_hull(_hull - hull_dmg_taken)
 		animation_player.play(Constants.SHIP_HIT_ANIM_NAME)
 	else:
-		take_damage_finished.emit(false)
+		take_damage_finished.emit()
 
 func _on_animation_finished(anim_name: StringName):
 	if anim_name == Constants.SHIP_HIT_ANIM_NAME:
-		take_damage_finished.emit(is_dead())
+		take_damage_finished.emit()
