@@ -1,6 +1,15 @@
 class_name Attack
 extends AmountAction
 
+class Parser:
+	extends ActionParser
+	
+	func validate(split_string: PackedStringArray) -> bool:
+		return AmountAction.validate_split_string(split_string)
+
+	func create(split_string: PackedStringArray) -> Action:
+		return null
+
 static var damage_label_scene: PackedScene = load("res://visuals/count_label_damage.tscn")
 static var damage_column_scene: PackedScene = load("res://visuals/damage_column.tscn")
 

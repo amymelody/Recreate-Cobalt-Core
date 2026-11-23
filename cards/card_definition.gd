@@ -16,3 +16,44 @@ enum Rarity {COMMON, UNCOMMON, RARE}
 @export var upgrade_b_energy_cost: int
 @export var upgrade_b_attributes: PackedStringArray
 @export var upgrade_b_actions: PackedStringArray
+
+var action_parsers: Dictionary[String, ActionParser] = {
+	"attack": Attack.Parser.new(),
+	"evade": Evade.Parser.new(),
+	"shield": Shield.Parser.new(),
+	"powerdrive": Powerdrive.Parser.new()
+}
+
+func validate() -> bool:
+	if !validate_actions(actions):
+		printerr("Invalid actions for card " + name)
+		return false
+	
+	if !validate_actions(upgrade_a_actions):
+		printerr("Invalid upgrade A actions for card " + name)
+		return false
+	
+	if !validate_actions(upgrade_b_actions):
+		printerr("Invalid upgrade B actions for card " + name)
+		return false
+	
+	return true
+
+func validate_actions(actions: PackedStringArray) -> bool:
+	for action in actions:
+		if action == null || action == "":
+			printerr("Action string must not be empty")
+			return false
+			
+		var action_substrings = action.split(" ")
+		var action_name = action_substrings[0]
+		if !action_parsers.has(action_name):
+			printerr("No parser exists for action named " + action_name)
+			return false
+		
+		var parser = action_parsers[action_name]
+		if !parser.validate(action_substrings):
+			printerr("Invalid action string '" + action + "'")
+			return false
+	
+	return true

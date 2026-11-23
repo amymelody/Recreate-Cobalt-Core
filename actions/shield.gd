@@ -1,6 +1,15 @@
 class_name Shield
 extends AmountAction
 
+class Parser:
+	extends ActionParser
+	
+	func validate(split_string: PackedStringArray) -> bool:
+		return AmountAction.validate_split_string(split_string)
+
+	func create(split_string: PackedStringArray) -> Action:
+		return null
+
 static var shield_intent_scene := load("res://visuals/intents/shield_intent.tscn")
 	
 func get_intent_visual_scene() -> PackedScene:
