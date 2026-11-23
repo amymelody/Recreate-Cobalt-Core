@@ -40,7 +40,7 @@ func get_powerdrive() -> int:
 	return _statuses.get(Status.Type.POWERDRIVE, 0)
 
 var parts: Array[ShipPart]
-var attack_target_ship: Ship
+var target_ship: Ship
 var animation_player: AnimationPlayer
 
 func sort_parts(a: ShipPart, b: ShipPart) -> bool:
@@ -54,9 +54,9 @@ func _ready() -> void:
 	var player_ship: Ship = get_tree().get_first_node_in_group('player')
 	var enemy_ship: Ship = get_tree().get_first_node_in_group('enemy')
 	if player_ship == self:
-		attack_target_ship = enemy_ship
+		target_ship = enemy_ship
 	else:
-		attack_target_ship = player_ship
+		target_ship = player_ship
 
 	animation_player = $AnimationPlayer
 	animation_player.connect("animation_finished", _on_animation_finished)

@@ -31,7 +31,7 @@ func start_turn(turn: int):
 		set_intents()
 
 func move_to_player():
-	target_pos = attack_target_ship.parts[move_rng.randi_range(0, attack_target_ship.parts.size() - 1)]._global_pos
+	target_pos = target_ship.parts[move_rng.randi_range(0, target_ship.parts.size() - 1)]._global_pos
 	cannon_pos = cannon._global_pos
 	move_to_target()
 
@@ -54,14 +54,14 @@ var intents: Array[Action]
 func set_intents():
 	# simple pattern alternating between attack and shield+buff
 	if turn_pattern == 1:
-		var attack = Attack.new(self, cannon, attack_target_ship, 2)
+		var attack = Attack.new(self, cannon, 2)
 		attack.create_intent_visuals()
 		intents.append(attack)
 	else:
-		var powerdrive = Powerdrive.new(self, cockpit, null, 1)
+		var powerdrive = Powerdrive.new(self, cockpit, 1)
 		powerdrive.create_intent_visuals()
 		intents.append(powerdrive)
-		var shield = Shield.new(self, missile_bay, null, 2)
+		var shield = Shield.new(self, missile_bay, 2)
 		shield.create_intent_visuals()
 		intents.append(shield)
 
@@ -88,7 +88,7 @@ func _on_intent_completed():
 	var intent = intents[intent_trigger_index]
 	intent.destroy_intent_visuals()
 	# if target died, force end of turn
-	if attack_target_ship.is_dead():
+	if target_ship.is_dead():
 		intent_trigger_index = parts.size()
 	else:
 		intent_trigger_index += 1
