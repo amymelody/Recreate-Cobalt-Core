@@ -5,18 +5,36 @@ extends Node2D
 @export var turn_energy := 3
 @export var draw_count := 5
 
+var player_ship: PlayerShip
+var enemy_ship: EnemyShip
+var energy_label: Label
+var draw_pile: CardPile
+var discard_pile: CardPile
+var hand: Hand
+
 var turn_count: int
 var energy: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# empty the draw pile, discard pile, and hand
+	player_ship = $PlayerShip
+	enemy_ship = $EnemyShip
+	energy_label = $EnergyLabel
+	draw_pile = $DrawPile
+	discard_pile = $DiscardPile
+	hand = $Hand
 	
-	# add each card in the deck to the draw pile. shuffle the draw pile.
+	# init draw pile from deck and empty discard pile and hand
+	draw_pile.init_from_deck(Player.deck, player_ship)
+	discard_pile.clear()
+	hand.clear()
+	
+	# shuffle the draw pile.
+	draw_pile.shuffle()
 	
 	# init player shield and evade
-	$PlayerShip.set_shield(min(init_shield, $PlayerShip.max_shield))
-	$PlayerShip.set_status(Status.Type.EVADE, init_evade)
+	player_ship.set_shield(min(init_shield, player_ship.max_shield))
+	player_ship.set_status(Status.Type.EVADE, init_evade)
 	
 	#start first turn
 	turn_count = 0
@@ -25,7 +43,7 @@ func _ready() -> void:
 func start_turn():
 	turn_count += 1
 	set_energy(turn_energy)
-	$EnemyShip.start_turn(turn_count)
+	enemy_ship.start_turn(turn_count)
 
 func set_energy(amount: int):
 	energy = amount
@@ -37,7 +55,7 @@ func _on_enemy_ship_finished_start_turn() -> void:
 func enable_input(enabled: bool):
 	Player.fight_input_enabled = enabled
 	# force refresh of move indicators
-	$PlayerShip.set_status(Status.Type.EVADE, $PlayerShip.get_evade())
+	player_ship.set_status(Status.Type.EVADE, player_ship.get_evade())
 
 func draw_cards(amount: int):
 	pass
@@ -52,14 +70,14 @@ func end_turn():
 	
 	# for each card in hand, move it to the discard pile
 	
-	$EnemyShip.end_turn()
+	enemy_ship.end_turn()
 
 func _on_enemy_ship_finished_end_turn() -> void:
 	# if player hull reaches 0, the run ends
 	
 	# clear player and enemy temp shield
-	$PlayerShip.set_temp_shield(0)
-	$EnemyShip.set_temp_shield(0)
+	player_ship.set_temp_shield(0)
+	enemy_ship.set_temp_shield(0)
 	
 	# go to next turn
 	start_turn()

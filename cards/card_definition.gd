@@ -39,8 +39,8 @@ func validate() -> bool:
 	
 	return true
 
-func validate_actions(actions: PackedStringArray) -> bool:
-	for action in actions:
+func validate_actions(action_strings: PackedStringArray) -> bool:
+	for action in action_strings:
 		if action == null || action == "":
 			printerr("Action string must not be empty")
 			return false
@@ -57,3 +57,23 @@ func validate_actions(actions: PackedStringArray) -> bool:
 			return false
 	
 	return true
+
+func create_basic_actions(source_ship: Ship) -> Array[Action]:
+	return create_actions(actions, source_ship)
+
+func create_upgrade_a_actions(source_ship: Ship) -> Array[Action]:
+	return create_actions(upgrade_a_actions, source_ship)
+
+func create_upgrade_b_actions(source_ship: Ship) -> Array[Action]:
+	return create_actions(upgrade_b_actions, source_ship)
+
+func create_actions(action_strings: PackedStringArray, source_ship: Ship) -> Array[Action]:
+	var action_objects: Array[Action]
+	for action in action_strings:
+		var action_substrings = action.split(" ")
+		var action_name = action_substrings[0]
+		var parser = action_parsers[action_name]
+		var action_obj = parser.create(action_substrings, source_ship)
+		action_objects.append(action_obj)
+	
+	return action_objects

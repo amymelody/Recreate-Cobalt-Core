@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://746u0l7bqyj7"]
+
+[ext_resource type="Script" uid="uid://bc0m0bxhsg211" path="res://fight/fight.gd" id="1_yw3gg"]
+[ext_resource type="PackedScene" uid="uid://dfhhbht0dpmqq" path="res://ship/enemy_ship.tscn" id="2_1ybsv"]
+[ext_resource type="PackedScene" uid="uid://c1c36cxuq2r47" path="res://ship/player_ship.tscn" id="3_k0y55"]
+[ext_resource type="PackedScene" uid="uid://bftlabxdou43h" path="res://fight/card_pile.tscn" id="4_1ybsv"]
+[ext_resource type="PackedScene" uid="uid://b6ufnulpsmpnt" path="res://fight/hand.tscn" id="5_k0y55"]
+
+[node name="Fight" type="Node2D" unique_id=238219378]
+script = ExtResource("1_yw3gg")
+init_evade = 11
+
+[node name="EnemyShip" parent="." unique_id=957264511 groups=["enemy"] instance=ExtResource("2_1ybsv")]
+position = Vector2(640, 119)
+
+[node name="PlayerShip" parent="." unique_id=924392336 groups=["player"] instance=ExtResource("3_k0y55")]
+position = Vector2(640, 441)
+
+[node name="EnergyLabel" type="Label" parent="." unique_id=1507922938]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = 602.0
+offset_right = 88.0
+offset_bottom = 679.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.54901963, 0.72156864, 0.9843137, 1)
+theme_override_font_sizes/font_size = 50
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DrawPile" parent="." unique_id=1441124975 instance=ExtResource("4_1ybsv")]
+position = Vector2(106, 604)
+
+[node name="DiscardPile" parent="." unique_id=293472762 instance=ExtResource("4_1ybsv")]
+position = Vector2(1184, 531)
+
+[node name="Hand" parent="." unique_id=2054314580 instance=ExtResource("5_k0y55")]
+position = Vector2(190, 535)
+
+[connection signal="finished_end_turn" from="EnemyShip" to="." method="_on_enemy_ship_finished_end_turn"]
+[connection signal="finished_start_turn" from="EnemyShip" to="." method="_on_enemy_ship_finished_start_turn"]

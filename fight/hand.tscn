@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6ufnulpsmpnt"]
+
+[ext_resource type="Script" uid="uid://cc4k7gddsbnpd" path="res://fight/hand.gd" id="1_7gwhm"]
+
+[node name="Hand" type="Node2D" unique_id=2054314580]
+script = ExtResource("1_7gwhm")
+
+[node name="Control" type="Control" parent="." unique_id=1983494873]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 900.0
+offset_bottom = 180.0

@@ -1,0 +1,20 @@
+class_name CardPile
+extends CardSequence
+
+var count_label: Label
+
+func _ready() -> void:
+	count_label = $Control/Label
+
+func init_from_deck(deck: Deck, ship: Ship):
+	clear()
+	for card in deck.cards:
+		add_card(Card.create_from_other(card, ship))
+
+func add_card(card: Card):
+	super(card)
+	count_label.text = str(cards.size())
+
+func clear():
+	super()
+	count_label.text = "0"

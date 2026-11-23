@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bftlabxdou43h"]
+
+[ext_resource type="Script" uid="uid://eoed2jxwlcqw" path="res://fight/card_pile.gd" id="1_c4l64"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0nug"]
+bg_color = Color(0.02745098, 0.011764706, 0.15294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42745098, 0.54509807, 0.8156863, 1)
+
+[node name="CardPile" type="Node2D" unique_id=1441124975]
+script = ExtResource("1_c4l64")
+
+[node name="Control" type="Control" parent="." unique_id=1381787995]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 50.0
+offset_bottom = 70.0
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1320203117]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -65.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c0nug")
+
+[node name="Panel2" type="Panel" parent="Control" unique_id=1025814340]
+layout_mode = 1
+offset_right = 45.0
+offset_bottom = 65.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c0nug")
+
+[node name="Label" type="Label" parent="Control" unique_id=870473058]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -31.0
+offset_right = 44.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.54901963, 0.72156864, 0.9843137, 1)
+text = "100"

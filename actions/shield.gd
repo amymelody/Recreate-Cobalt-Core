@@ -4,8 +4,8 @@ extends AmountAction
 class Parser:
 	extends AmountActionParser
 
-	func create(split_string: PackedStringArray, source_ship: Ship, source_part: ShipPart) -> Action:
-		return Shield.new(source_ship, source_part, get_amount(split_string))
+	func create(split_string: PackedStringArray, source_ship: Ship) -> Action:
+		return Shield.new(source_ship, null, get_amount(split_string))
 
 static var shield_intent_scene := load("res://visuals/intents/shield_intent.tscn")
 	

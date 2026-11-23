@@ -4,8 +4,9 @@ extends AmountAction
 class Parser:
 	extends AmountActionParser
 
-	func create(split_string: PackedStringArray, source_ship: Ship, source_part: ShipPart) -> Action:
-		return Attack.new(source_ship, source_part, get_amount(split_string))
+	func create(split_string: PackedStringArray, source_ship: Ship) -> Action:
+		var cannon = null if source_ship == null else source_ship.get_node("Parts/Cannon")
+		return Attack.new(source_ship, cannon, get_amount(split_string))
 
 static var damage_label_scene: PackedScene = load("res://visuals/count_label_damage.tscn")
 static var damage_column_scene: PackedScene = load("res://visuals/damage_column.tscn")
