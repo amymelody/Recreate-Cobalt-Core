@@ -16,11 +16,14 @@ static var damage_column_scene: PackedScene = load("res://visuals/damage_column.
 var damage_label: Label
 var damage_column: Node
 
+func get_damage() -> int:
+	return amount + source_ship.get_powerdrive()
+
 func create_intent_visuals():
 	super()
 	damage_label = damage_label_scene.instantiate()
 	source_part.add_child(damage_label)
-	damage_label.text = str(amount)
+	damage_label.text = str(get_damage())
 	damage_label.offset_transform_enabled = true
 	damage_label.offset_transform_position[1] = 60
 	damage_column = damage_column_scene.instantiate()
@@ -45,7 +48,7 @@ func _on_attack_anim_finished():
 	complete_attack()
 
 func complete_attack():
-	target_ship.take_damage(source_part._global_pos, amount)
+	target_ship.take_damage(source_part._global_pos, get_damage())
 
 func _on_target_take_damage_finished():
 	source_part.disconnect("attack_anim_finished", _on_attack_anim_finished)

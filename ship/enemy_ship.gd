@@ -54,7 +54,7 @@ var intents: Array[Action]
 func set_intents():
 	# simple pattern alternating between attack and shield+buff
 	if turn_pattern == 1:
-		var attack = Attack.new(self, cannon, attack_target_ship, 2 + get_powerdrive())
+		var attack = Attack.new(self, cannon, attack_target_ship, 2)
 		attack.create_intent_visuals()
 		intents.append(attack)
 	else:
