@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://0bq7j6tsi6cp"]
+
+[ext_resource type="Texture2D" uid="uid://oykbiecmipvw" path="res://visuals/attack.png" id="1_37w0a"]
+[ext_resource type="Script" uid="uid://bqulschsyiu2t" path="res://cards/visuals/amount_action_container.gd" id="1_otnok"]
+
+[node name="AmountActionContainer" type="HBoxContainer" unique_id=934394114]
+alignment = 1
+script = ExtResource("1_otnok")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1437340453]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("1_37w0a")
+stretch_mode = 2
+
+[node name="AmountLabel" type="Label" parent="." unique_id=245385730]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "10"

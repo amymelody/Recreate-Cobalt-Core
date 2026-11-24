@@ -7,6 +7,10 @@ class Parser:
 	func create(split_string: PackedStringArray, source_ship: Ship) -> Action:
 		return Draw.new(source_ship, null, get_amount(split_string))
 
+static var icon_texture: Texture2D = load("res://visuals/draw.png")
+func get_icon() -> Texture2D:
+	return icon_texture
+
 var draw_pile: CardPile
 var discard_pile: CardPile
 var hand: Hand

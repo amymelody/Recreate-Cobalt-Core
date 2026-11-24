@@ -8,13 +8,17 @@ class Parser:
 		var cannon = null if source_ship == null else source_ship.get_node("Parts/Cannon")
 		return Attack.new(source_ship, cannon, get_amount(split_string))
 
+static var icon_texture: Texture2D = load("res://visuals/attack.png")
+func get_icon() -> Texture2D:
+	return icon_texture
+
 static var damage_label_scene: PackedScene = load("res://visuals/count_label_damage.tscn")
 static var damage_column_scene: PackedScene = load("res://visuals/damage_column.tscn")
 
 var damage_label: Label
 var damage_column: Node
 
-func get_damage() -> int:
+func get_amount() -> int:
 	return amount if source_ship == null else amount + source_ship.get_powerdrive()
 
 func create_intent_visuals():
@@ -25,7 +29,7 @@ func create_intent_visuals():
 		
 	damage_label = damage_label_scene.instantiate()
 	source_part.add_child(damage_label)
-	damage_label.text = str(get_damage())
+	damage_label.text = str(get_amount())
 	damage_label.offset_transform_enabled = true
 	damage_label.offset_transform_position[1] = 60
 	damage_column = damage_column_scene.instantiate()
@@ -57,7 +61,7 @@ func _on_attack_anim_finished():
 	_complete_attack()
 
 func _complete_attack():
-	source_ship.target_ship.take_damage(source_part._global_pos, get_damage())
+	source_ship.target_ship.take_damage(source_part._global_pos, get_amount())
 
 func _on_target_take_damage_finished():
 	source_part.disconnect("attack_anim_finished", _on_attack_anim_finished)
