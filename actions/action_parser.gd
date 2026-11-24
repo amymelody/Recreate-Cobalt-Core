@@ -4,5 +4,5 @@ extends RefCounted
 func validate(_split_string: PackedStringArray) -> bool:
 	return false
 
-func create(_split_string: PackedStringArray, source_ship: Ship) -> Action:
+func create(_split_string: PackedStringArray, _source_ship: Ship) -> Action:
 	return null

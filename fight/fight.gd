@@ -28,6 +28,9 @@ func _ready() -> void:
 	draw_pile = $DrawPile
 	discard_pile = $DiscardPile
 	hand = $Hand
+	hand.connect("card_hovered", _on_card_hovered)
+	hand.connect("card_unhovered", _on_card_unhovered)
+	hand.connect("remove_completed", _on_hand_remove_completed)
 	
 	turn_draw = Draw.new(player_ship, null, 5) # draw 5 cards every turn
 	turn_draw.connect("completed", _on_turn_draw_completed)
@@ -66,10 +69,19 @@ func _on_enemy_ship_finished_start_turn() -> void:
 func _on_turn_draw_completed():
 	enable_input(true)
 	
-func enable_input(enabled: bool):
+func enable_input(enabled: bool, force_indicators_refresh := true):
 	Player.fight_input_enabled = enabled
-	# force refresh of move indicators
-	player_ship.set_status(Status.Type.EVADE, player_ship.get_evade())
+	if force_indicators_refresh:
+		player_ship.set_status(Status.Type.EVADE, player_ship.get_evade())
+
+var active_card: Card
+
+func _on_card_hovered(card: Card):
+	active_card = card
+
+func _on_card_unhovered(card: Card):
+	if card == active_card:
+		active_card = null
 	
 func _process(_delta) -> void:
 	if Player.fight_input_enabled:
@@ -81,9 +93,24 @@ func _process(_delta) -> void:
 			# move enemy ship instead of player, so UI can remain separate from player ship
 			if Input.is_action_just_pressed('move_left') && enemy_ship.move_right():
 				player_ship.set_status(Status.Type.EVADE, evade - 1)
+				enable_input(false, false)
+				enemy_ship.connect("move_completed", _on_move_from_input_completed)
 			elif Input.is_action_just_pressed('move_right') && enemy_ship.move_left():
 				player_ship.set_status(Status.Type.EVADE, evade - 1)
-	
+				enable_input(false, false)
+				enemy_ship.connect("move_completed", _on_move_from_input_completed)
+		
+		if Input.is_action_just_pressed("select") && active_card != null:
+			if hand.move_card_to(active_card, discard_pile):
+				enable_input(false, false)
+
+func _on_move_from_input_completed():
+	enemy_ship.disconnect("move_completed", _on_move_from_input_completed)
+	enable_input(true)
+
+func _on_hand_remove_completed():
+	# TODO: also wait for actions to finish
+	enable_input(true)
 
 func end_turn():
 	enable_input(false)

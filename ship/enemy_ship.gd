@@ -49,6 +49,7 @@ func increment_move_to_player():
 		set_intents()
 
 func _on_move_tween_finished():
+	super()
 	if !moving_to_player:
 		return
 	

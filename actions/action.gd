@@ -31,7 +31,7 @@ func destroy_intent_visuals():
 		intent_visual.queue_free()
 		intent_visual = null
 
-func add_to_actions_container(container: Container):
+func add_to_actions_container(_container: Container):
 	pass
 
 func perform():

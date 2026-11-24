@@ -72,6 +72,7 @@ func _ready() -> void:
 	
 	parts.sort_custom(sort_parts)
 
+signal move_completed
 var move_tween: Tween
 
 func move_left() -> bool:
@@ -100,7 +101,7 @@ func tween_to_position(pos_x: float):
 	move_tween.tween_callback(_on_move_tween_finished)
 
 func _on_move_tween_finished():
-	pass
+	move_completed.emit()
 
 signal take_damage_finished
 
