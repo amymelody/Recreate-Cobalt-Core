@@ -22,6 +22,12 @@ func _ready() -> void:
 	card_draw_end = $CardDrawStart/CardDrawEnd
 	card_discard_end = $CardDiscardEnd
 
+func _on_card_hovered(card_visual: CardVisual):
+	card_hovered.emit(card_visual.card)
+
+func _on_card_unhovered(card_visual: CardVisual):
+	card_unhovered.emit(card_visual.card)
+
 var added_card: CardVisual
 
 func add_card(card: Card):
@@ -88,11 +94,33 @@ func _on_remove_tween_completed():
 	removed_card = null
 	remove_completed.emit()
 
+var clear_tweens: Array[Tween]
 func clear():
+	if !clear_tweens.is_empty():
+		printerr("Must wait for clear to complete before clearing from Hand again")
+		return
+	
+	if cards.is_empty():
+		clear_completed.emit()
+		return
+	
+	for card_visual in card_visuals.values():
+		card_visual.reparent(card_discard_end, true)
+		var scale_tween := create_tween()
+		scale_tween.tween_property(card_visual, "scale", Vector2.ZERO, Constants.CARD_MOVE_DURATION)
+		clear_tweens.append(scale_tween)
+		var move_tween := create_tween()
+		move_tween.tween_property(card_visual, "position", Vector2.ZERO, Constants.CARD_MOVE_DURATION)
+		clear_tweens.append(move_tween)
+	
+	clear_tweens[1].tween_callback(_on_clear_tween_completed)
 	super()
 
-func _on_card_hovered(card_visual: CardVisual):
-	card_hovered.emit(card_visual.card)
-
-func _on_card_unhovered(card_visual: CardVisual):
-	card_unhovered.emit(card_visual.card)
+func _on_clear_tween_completed():
+	for tween in clear_tweens:
+		tween.stop()
+	clear_tweens.clear()
+	for card_visual in card_visuals.values():
+		card_visual.queue_free()
+	card_visuals.clear()
+	clear_completed.emit()

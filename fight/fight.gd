@@ -31,14 +31,13 @@ func _ready() -> void:
 	hand.connect("card_hovered", _on_card_hovered)
 	hand.connect("card_unhovered", _on_card_unhovered)
 	hand.connect("remove_completed", _on_hand_remove_completed)
+	hand.connect("clear_completed", _on_hand_clear_completed)
 	
 	turn_draw = Draw.new(player_ship, null, 5) # draw 5 cards every turn
 	turn_draw.connect("completed", _on_turn_draw_completed)
 	
-	# init draw pile from deck and empty discard pile and hand
+	# init draw pile from deck
 	draw_pile.init_from_deck(Player.deck, player_ship)
-	discard_pile.clear()
-	hand.clear()
 	
 	# shuffle the draw pile.
 	draw_pile.shuffle()
@@ -137,7 +136,9 @@ func end_turn():
 	set_player_turn_active(false)
 	
 	# for each card in hand, move it to the discard pile
-	
+	hand.move_all_cards_to(discard_pile)
+
+func _on_hand_clear_completed():
 	enemy_ship.end_turn()
 
 func _on_enemy_ship_finished_end_turn() -> void:
