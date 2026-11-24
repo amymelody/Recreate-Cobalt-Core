@@ -28,6 +28,7 @@ func _ready() -> void:
 	draw_pile = $DrawPile
 	discard_pile = $DiscardPile
 	hand = $Hand
+	hand.fight = self
 	hand.connect("card_hovered", _on_card_hovered)
 	hand.connect("card_unhovered", _on_card_unhovered)
 	hand.connect("remove_completed", _on_hand_remove_completed)
@@ -70,6 +71,7 @@ func start_turn():
 func set_energy(amount: int):
 	energy = amount
 	energy_label.text = str(energy)
+	hand.update_energy_labels(energy)
 
 func _on_enemy_ship_finished_start_turn() -> void:
 	# draw 5 cards
@@ -104,11 +106,12 @@ func _process(_delta) -> void:
 				enable_input(false)
 				player_ship.connect("move_completed", _on_move_from_input_completed)
 		
-		if Input.is_action_just_pressed("select") && active_card != null:
+		if Input.is_action_just_pressed("select") && active_card != null && active_card.energy_cost <= energy:
 			hand_remove_completed = false
 			card_actions_completed = false
 			active_card = hand.move_card_to(active_card, discard_pile)
 			if active_card != null:
+				set_energy(energy - active_card.energy_cost)
 				enable_input(false)
 				active_card.connect("actions_completed", _on_card_actions_completed)
 				active_card.trigger_actions()

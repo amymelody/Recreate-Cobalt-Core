@@ -9,6 +9,7 @@ signal card_unhovered(card: Card)
 
 static var card_visual_scene: PackedScene = load("res://cards/card_visual.tscn")
 
+var fight: Fight
 var hbox_container: HBoxContainer
 var card_draw_start: Node2D
 var card_draw_end: Node2D
@@ -28,6 +29,10 @@ func _on_card_hovered(card_visual: CardVisual):
 func _on_card_unhovered(card_visual: CardVisual):
 	card_unhovered.emit(card_visual.card)
 
+func update_energy_labels(available_energy: int):
+	for card_visual in card_visuals.values():
+		card_visual.update_energy_color(available_energy)
+
 var added_card: CardVisual
 
 func add_card(card: Card):
@@ -39,7 +44,7 @@ func add_card(card: Card):
 	
 	added_card = card_visual_scene.instantiate()
 	card_draw_start.add_child(added_card)
-	added_card.init_from_card(card)
+	added_card.init_from_card(card, fight.energy)
 	added_card.connect("hovered", _on_card_hovered)
 	added_card.connect("unhovered", _on_card_unhovered)
 	card_visuals[card] = added_card

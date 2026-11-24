@@ -8,7 +8,6 @@
 
 [node name="Fight" type="Node2D" unique_id=238219378]
 script = ExtResource("1_yw3gg")
-init_evade = 11
 
 [node name="EnemyShip" parent="." unique_id=957264511 groups=["enemy"] instance=ExtResource("2_1ybsv")]
 position = Vector2(640, 98)

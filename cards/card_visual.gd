@@ -6,6 +6,9 @@ static var stylebox_blue: StyleBox = load("res://cards/visuals/card_stylebox_blu
 static var stylebox_orange: StyleBox = load("res://cards/visuals/card_stylebox_orange.tres")
 static var stylebox_purple: StyleBox = load("res://cards/visuals/card_stylebox_purple.tres")
 
+static var sufficient_energy_color: Color = Color.WHITE
+static var insufficient_energy_color: Color = Color.hex(0x526290ff)
+
 signal hovered(card_visual: CardVisual)
 signal unhovered(card_visual: CardVisual)
 
@@ -23,10 +26,11 @@ func _ready() -> void:
 	connect("mouse_entered", _on_mouse_entered)
 	connect("mouse_exited", _on_mouse_exited)
 
-func init_from_card(p_card: Card):
+func init_from_card(p_card: Card, available_energy: int):
 	card = p_card
 	set_card_name(card.name)
 	set_energy(card.energy_cost)
+	update_energy_color(available_energy)
 	for action in card.actions:
 		action.add_to_actions_container(actions_container)
 	
@@ -48,6 +52,13 @@ func set_card_name(card_name: StringName):
 
 func set_energy(energy: int):
 	energy_label.text = str(energy)
+
+func update_energy_color(available_energy: int):
+	var color := sufficient_energy_color
+	if card.energy_cost > available_energy:
+		color = insufficient_energy_color
+	energy_label.remove_theme_color_override("font_color")
+	energy_label.add_theme_color_override("font_color", color)
 
 var move_tween: Tween
 
