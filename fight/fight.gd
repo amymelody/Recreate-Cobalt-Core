@@ -51,8 +51,18 @@ func _ready() -> void:
 	turn_count = 0
 	start_turn()
 
+func enable_input(enabled: bool):
+	Player.fight_input_enabled = enabled
+
+func set_player_turn_active(turn_active: bool):
+	Player.player_turn_active = turn_active
+	# force refresh of move indicators
+	player_ship.set_status(Status.Type.EVADE, player_ship.get_evade())
+
 func start_turn():
 	turn_count += 1
+	enable_input(false)
+	set_player_turn_active(false)
 	
 	# reset energy and start next turn pattern for enemy ship
 	set_energy(turn_energy)
@@ -68,11 +78,7 @@ func _on_enemy_ship_finished_start_turn() -> void:
 
 func _on_turn_draw_completed():
 	enable_input(true)
-	
-func enable_input(enabled: bool, force_indicators_refresh := true):
-	Player.fight_input_enabled = enabled
-	if force_indicators_refresh:
-		player_ship.set_status(Status.Type.EVADE, player_ship.get_evade())
+	set_player_turn_active(true)
 
 var active_card: Card
 
@@ -93,27 +99,42 @@ func _process(_delta) -> void:
 			# move enemy ship instead of player, so UI can remain separate from player ship
 			if Input.is_action_just_pressed('move_left') && enemy_ship.move_right():
 				player_ship.set_status(Status.Type.EVADE, evade - 1)
-				enable_input(false, false)
+				enable_input(false)
 				enemy_ship.connect("move_completed", _on_move_from_input_completed)
 			elif Input.is_action_just_pressed('move_right') && enemy_ship.move_left():
 				player_ship.set_status(Status.Type.EVADE, evade - 1)
-				enable_input(false, false)
+				enable_input(false)
 				enemy_ship.connect("move_completed", _on_move_from_input_completed)
 		
 		if Input.is_action_just_pressed("select") && active_card != null:
-			if hand.move_card_to(active_card, discard_pile):
-				enable_input(false, false)
+			hand_remove_completed = false
+			card_actions_completed = false
+			active_card = hand.move_card_to(active_card, discard_pile)
+			if active_card != null:
+				enable_input(false)
+				active_card.connect("actions_completed", _on_card_actions_completed)
+				active_card.trigger_actions()
 
 func _on_move_from_input_completed():
 	enemy_ship.disconnect("move_completed", _on_move_from_input_completed)
 	enable_input(true)
 
+var hand_remove_completed: bool
 func _on_hand_remove_completed():
-	# TODO: also wait for actions to finish
-	enable_input(true)
+	hand_remove_completed = true
+	if card_actions_completed:
+		enable_input(true)
+
+var card_actions_completed: bool
+func _on_card_actions_completed(card: Card):
+	card.disconnect("actions_completed", _on_card_actions_completed)
+	card_actions_completed = true
+	if hand_remove_completed:
+		enable_input(true)
 
 func end_turn():
 	enable_input(false)
+	set_player_turn_active(false)
 	
 	# for each card in hand, move it to the discard pile
 	

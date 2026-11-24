@@ -15,7 +15,7 @@ func add_card(card: Card):
 	super(card)
 	count_label.text = str(cards.size())
 
-func move_card_to(card: Card, other_sequence: CardSequence) -> bool:
+func move_card_to(card: Card, other_sequence: CardSequence) -> Card:
 	var removed = super(card, other_sequence)
 	count_label.text = str(cards.size())
 	return removed

@@ -4,6 +4,7 @@ static var card_library: CardLibrary = load("res://cards/card_library.tres")
 
 var card_definitions: Dictionary[StringName, CardDefinition]
 var deck: Deck = Deck.new()
+var player_turn_active := false
 var fight_input_enabled := false
 
 func _ready() -> void:

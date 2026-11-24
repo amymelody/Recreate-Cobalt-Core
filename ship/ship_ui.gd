@@ -104,4 +104,4 @@ func _on_status_changed(status: Status.Type, amount: int):
 		status_containers.erase(status)
 	
 	if status == Status.Type.EVADE:
-		$MoveIndicators.visible = is_player && (amount > 0) && Player.fight_input_enabled
+		$MoveIndicators.visible = is_player && (amount > 0) && Player.player_turn_active

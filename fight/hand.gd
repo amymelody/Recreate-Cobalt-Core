@@ -51,18 +51,17 @@ func _on_add_tween_completed():
 
 var removed_card: CardVisual
 
-func move_card_to(card: Card, other_sequence: CardSequence) -> bool:
+func move_card_to(card: Card, other_sequence: CardSequence) -> Card:
 	if removed_card != null:
 		printerr("Must wait for remove card to complete before removing another card from Hand")
-		return false
+		return null
 		
-	var card_count = cards.size()
 	var removed = super(card, other_sequence)
-	if !removed:
-		return false
+	if removed == null:
+		return null
 	
 	remove_card_visual(card)
-	return true
+	return removed
 
 func move_last_card_to(other_sequence: CardSequence):
 	if removed_card != null:

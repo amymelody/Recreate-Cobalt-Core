@@ -18,15 +18,15 @@ func shuffle():
 		cards[i] = cards[swap_i]
 		cards[swap_i] = temp
 
-func move_card_to(card: Card, other_sequence: CardSequence) -> bool:
+func move_card_to(card: Card, other_sequence: CardSequence) -> Card:
 	var index = cards.find(card)
 	if index < 0:
 		printerr("Cannot move card '" + card.name + "' because it does not exist in this sequence")
-		return false
+		return null
 	
 	cards.remove_at(index)
 	other_sequence.add_card(card)
-	return true
+	return card
 
 func move_last_card_to(other_sequence: CardSequence):
 	var last = cards.size() - 1

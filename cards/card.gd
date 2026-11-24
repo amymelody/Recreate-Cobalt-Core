@@ -3,6 +3,8 @@ extends RefCounted
 
 enum UpgradeType {BASIC, UPGRADE_A, UPGRADE_B}
 
+signal actions_completed(card: Card)
+
 var definition: CardDefinition
 var name: StringName
 var upgrade_type: UpgradeType
@@ -35,3 +37,23 @@ func _create_actions(source_ship: Ship):
 			actions = definition.create_upgrade_a_actions(source_ship)
 		UpgradeType.UPGRADE_B:
 			actions = definition.create_upgrade_b_actions(source_ship)
+
+var next_action_index: int
+
+func trigger_actions():
+	next_action_index = 0
+	_trigger_next_action()
+
+func _trigger_next_action():
+	if next_action_index >= actions.size():
+		actions_completed.emit(self)
+		return
+	
+	var action = actions[next_action_index]
+	action.connect("completed", _on_action_completed)
+	action.perform()
+
+func _on_action_completed():
+	actions[next_action_index].disconnect("completed", _on_action_completed)
+	next_action_index += 1
+	_trigger_next_action()
