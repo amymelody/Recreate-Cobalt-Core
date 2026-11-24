@@ -14,6 +14,7 @@ var move_rng := RandomNumberGenerator.new()
 var cannon_pos: int
 var target_pos: int
 var turn_pattern: int
+var moving_to_player: bool
 
 func _ready() -> void:
 	super()
@@ -33,9 +34,10 @@ func start_turn(turn: int):
 func move_to_player():
 	target_pos = target_ship.parts[move_rng.randi_range(0, target_ship.parts.size() - 1)]._global_pos
 	cannon_pos = cannon._global_pos
-	move_to_target()
+	moving_to_player = true
+	increment_move_to_player()
 
-func move_to_target():
+func increment_move_to_player():
 	if cannon_pos > target_pos:
 		move_left()
 		cannon_pos -= 1
@@ -43,11 +45,15 @@ func move_to_target():
 		move_right()
 		cannon_pos += 1
 	else:
+		moving_to_player = false
 		set_intents()
 
 func _on_move_tween_finished():
+	if !moving_to_player:
+		return
+	
 	move_tween.stop()
-	move_to_target()
+	increment_move_to_player()
 
 var intents: Array[Action]
 

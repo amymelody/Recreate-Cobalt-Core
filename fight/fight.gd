@@ -72,9 +72,18 @@ func enable_input(enabled: bool):
 	player_ship.set_status(Status.Type.EVADE, player_ship.get_evade())
 	
 func _process(_delta) -> void:
-	# check for end turn input
-	if Input.is_action_just_pressed("end_turn"):
-		end_turn()
+	if Player.fight_input_enabled:
+		if Input.is_action_just_pressed("end_turn"):
+			end_turn()
+		
+		var evade = player_ship.get_evade()
+		if evade > 0:
+			# move enemy ship instead of player, so UI can remain separate from player ship
+			if Input.is_action_just_pressed('move_left') && enemy_ship.move_right():
+				player_ship.set_status(Status.Type.EVADE, evade - 1)
+			elif Input.is_action_just_pressed('move_right') && enemy_ship.move_left():
+				player_ship.set_status(Status.Type.EVADE, evade - 1)
+	
 
 func end_turn():
 	enable_input(false)
