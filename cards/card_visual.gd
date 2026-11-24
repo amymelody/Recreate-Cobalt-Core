@@ -1,6 +1,11 @@
 class_name CardVisual
 extends PanelContainer
 
+static var stylebox_white: StyleBox = load("res://cards/visuals/card_stylebox_white.tres")
+static var stylebox_blue: StyleBox = load("res://cards/visuals/card_stylebox_blue.tres")
+static var stylebox_orange: StyleBox = load("res://cards/visuals/card_stylebox_orange.tres")
+static var stylebox_purple: StyleBox = load("res://cards/visuals/card_stylebox_purple.tres")
+
 signal hovered(card_visual: CardVisual)
 signal unhovered(card_visual: CardVisual)
 
@@ -24,6 +29,19 @@ func init_from_card(p_card: Card):
 	set_energy(card.energy_cost)
 	for action in card.actions:
 		action.add_to_actions_container(actions_container)
+	
+	var stylebox := stylebox_white
+	match card.definition.pool:
+		CardDefinition.Pool.WHITE:
+			stylebox = stylebox_white
+		CardDefinition.Pool.BLUE:
+			stylebox = stylebox_blue
+		CardDefinition.Pool.ORANGE:
+			stylebox = stylebox_orange
+		CardDefinition.Pool.PURPLE:
+			stylebox = stylebox_purple
+	remove_theme_stylebox_override("panel")
+	add_theme_stylebox_override("panel", stylebox)
 
 func set_card_name(card_name: StringName):
 	name_label.text = card_name

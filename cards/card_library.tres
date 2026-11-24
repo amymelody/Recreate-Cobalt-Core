@@ -1,29 +1,77 @@
-[gd_resource type="Resource" script_class="CardDefinitions" format=3 uid="uid://jfg3jvogrcr3"]
+[gd_resource type="Resource" script_class="CardLibrary" format=3 uid="uid://jfg3jvogrcr3"]
 
-[ext_resource type="Script" uid="uid://dp1vto2fw5tb1" path="res://cards/card_definition.gd" id="1_75jps"]
-[ext_resource type="Script" uid="uid://xf5dwlcul387" path="res://cards/card_library.gd" id="2_ji6hx"]
+[ext_resource type="Script" uid="uid://dp1vto2fw5tb1" path="res://cards/card_definition.gd" id="1_go8vc"]
+[ext_resource type="Script" uid="uid://xf5dwlcul387" path="res://cards/card_library.gd" id="2_pjccn"]
 
 [sub_resource type="Resource" id="Resource_4jl1m"]
-script = ExtResource("1_75jps")
+script = ExtResource("1_go8vc")
 name = &"Basic Shot"
 energy_cost = 1
 actions = PackedStringArray("attack 1")
 metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
 
 [sub_resource type="Resource" id="Resource_75jps"]
-script = ExtResource("1_75jps")
+script = ExtResource("1_go8vc")
 name = &"Basic Dodge"
 energy_cost = 1
 actions = PackedStringArray("evade 1")
 metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
 
 [sub_resource type="Resource" id="Resource_ji6hx"]
-script = ExtResource("1_75jps")
+script = ExtResource("1_go8vc")
 name = &"Basic Block"
 energy_cost = 1
 actions = PackedStringArray("shield 1")
 metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
 
+[sub_resource type="Resource" id="Resource_wavyg"]
+script = ExtResource("1_go8vc")
+name = &"Block Shot"
+pool = 1
+energy_cost = 1
+actions = PackedStringArray("attack 1", "temp_shield 1")
+metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
+
+[sub_resource type="Resource" id="Resource_urrs7"]
+script = ExtResource("1_go8vc")
+name = &"Shield Surge"
+pool = 1
+energy_cost = 1
+actions = PackedStringArray("shield 1", "temp_shield 1")
+metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
+
+[sub_resource type="Resource" id="Resource_j70ww"]
+script = ExtResource("1_go8vc")
+name = &"Draw Shot"
+pool = 2
+energy_cost = 1
+actions = PackedStringArray("attack 1", "draw 2")
+metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
+
+[sub_resource type="Resource" id="Resource_8rf3y"]
+script = ExtResource("1_go8vc")
+name = &"Scramble"
+pool = 2
+energy_cost = 2
+actions = PackedStringArray("evade 2")
+metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
+
+[sub_resource type="Resource" id="Resource_c7x5q"]
+script = ExtResource("1_go8vc")
+name = &"Lunge"
+pool = 3
+energy_cost = 1
+actions = PackedStringArray("move 2", "attack 1")
+metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
+
+[sub_resource type="Resource" id="Resource_ferng"]
+script = ExtResource("1_go8vc")
+name = &"Multi Shot"
+pool = 3
+energy_cost = 1
+actions = PackedStringArray("attack 1", "attack 1")
+metadata/_custom_type_script = "uid://dp1vto2fw5tb1"
+
 [resource]
-script = ExtResource("2_ji6hx")
-cards = Array[ExtResource("1_75jps")]([SubResource("Resource_4jl1m"), SubResource("Resource_75jps"), SubResource("Resource_ji6hx")])
+script = ExtResource("2_pjccn")
+cards = Array[ExtResource("1_go8vc")]([SubResource("Resource_4jl1m"), SubResource("Resource_75jps"), SubResource("Resource_ji6hx"), SubResource("Resource_wavyg"), SubResource("Resource_urrs7"), SubResource("Resource_j70ww"), SubResource("Resource_8rf3y"), SubResource("Resource_c7x5q"), SubResource("Resource_ferng")])

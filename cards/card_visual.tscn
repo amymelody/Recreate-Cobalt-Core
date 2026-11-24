@@ -1,14 +1,7 @@
 [gd_scene format=3 uid="uid://eq5ft2pglsx4"]
 
+[ext_resource type="StyleBox" uid="uid://crvjve8d7wxqd" path="res://cards/visuals/card_stylebox_white.tres" id="1_wavyg"]
 [ext_resource type="Script" uid="uid://bv5irk7008jnd" path="res://cards/card_visual.gd" id="1_yprqc"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c0nug"]
-bg_color = Color(0.8352941, 0.9098039, 0.9607843, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.02745098, 0.011764706, 0.15294118, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6nakb"]
 bg_color = Color(0.02745098, 0.011764706, 0.15294118, 1)
@@ -17,7 +10,7 @@ bg_color = Color(0.02745098, 0.011764706, 0.15294118, 1)
 custom_minimum_size = Vector2(120, 160)
 custom_maximum_size = Vector2(-1, 160)
 size_flags_vertical = 8
-theme_override_styles/panel = SubResource("StyleBoxFlat_c0nug")
+theme_override_styles/panel = ExtResource("1_wavyg")
 script = ExtResource("1_yprqc")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1923890102]

@@ -18,6 +18,8 @@ var draw_remaining: int
 
 func _init(p_source_ship = null, p_source_part = null, p_amount = 0):
 	super(p_source_ship, p_source_part, p_amount)
+	if p_source_ship == null:
+		return
 	var fight = source_ship.fight
 	draw_pile = fight.draw_pile
 	discard_pile = fight.discard_pile
