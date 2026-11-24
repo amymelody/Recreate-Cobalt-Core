@@ -1,13 +1,13 @@
 extends Node
 
-static var card_definitions_res: CardDefinitions = load("res://cards/card_definitions.tres")
+static var card_library: CardLibrary = load("res://cards/card_library.tres")
 
 var card_definitions: Dictionary[StringName, CardDefinition]
 var deck: Deck = Deck.new()
 var fight_input_enabled := false
 
 func _ready() -> void:
-	card_definitions = card_definitions_res.get_sanitized_definitions()
+	card_definitions = card_library.get_sanitized_definitions()
 	start_run()
 
 func start_run():

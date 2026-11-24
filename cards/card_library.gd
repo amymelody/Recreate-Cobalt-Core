@@ -1,4 +1,4 @@
-class_name CardDefinitions
+class_name CardLibrary
 extends Resource
 
 @export var cards: Array[CardDefinition]

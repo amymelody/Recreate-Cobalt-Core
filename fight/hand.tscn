@@ -8,5 +8,23 @@ script = ExtResource("1_7gwhm")
 [node name="Control" type="Control" parent="." unique_id=1983494873]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 900.0
+offset_right = 976.0
 offset_bottom = 180.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1902789549]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="CardDrawStart" type="Node2D" parent="." unique_id=982150718]
+position = Vector2(-55, 125)
+
+[node name="CardDrawEnd" type="Node2D" parent="CardDrawStart" unique_id=758174367]
+position = Vector2(483, -105)
+
+[node name="CardDiscardEnd" type="Node2D" parent="." unique_id=1227378807]
+position = Vector2(1069, 43)

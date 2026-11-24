@@ -4,20 +4,24 @@ extends RefCounted
 enum UpgradeType {BASIC, UPGRADE_A, UPGRADE_B}
 
 var definition: CardDefinition
+var name: StringName
 var upgrade_type: UpgradeType
 var energy_cost: int
 var actions: Array[Action]
 
 func _init(p_definition: CardDefinition = null, p_upgrade_type = UpgradeType.BASIC, source_ship: Ship = null) -> void:
 	definition = p_definition
+	name = definition.name
 	upgrade_type = p_upgrade_type
 	match p_upgrade_type:
 		UpgradeType.BASIC:
 			energy_cost = p_definition.energy_cost
 		UpgradeType.UPGRADE_A:
 			energy_cost = p_definition.upgrade_a_energy_cost
+			name += " A"
 		UpgradeType.UPGRADE_B:
 			energy_cost = p_definition.upgrade_b_energy_cost
+			name += " B"
 	_create_actions(source_ship)
 
 static func create_from_other(other: Card, source_ship: Ship) -> Card:

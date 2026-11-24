@@ -1,6 +1,8 @@
 class_name Ship
 extends Node2D
 
+var fight: Fight
+
 signal hull_changed(amount: int)
 signal shield_changed(amount: int)
 signal temp_shield_changed(amount: int)

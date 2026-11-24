@@ -1,3 +1,4 @@
+class_name Fight
 extends Node2D
 
 @export var init_shield := 1
@@ -15,14 +16,21 @@ var hand: Hand
 var turn_count: int
 var energy: int
 
+var turn_draw: Draw
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player_ship = $PlayerShip
+	player_ship.fight = self
 	enemy_ship = $EnemyShip
+	enemy_ship.fight = self
 	energy_label = $EnergyLabel
 	draw_pile = $DrawPile
 	discard_pile = $DiscardPile
 	hand = $Hand
+	
+	turn_draw = Draw.new(player_ship, null, 5) # draw 5 cards every turn
+	turn_draw.connect("completed", _on_turn_draw_completed)
 	
 	# init draw pile from deck and empty discard pile and hand
 	draw_pile.init_from_deck(Player.deck, player_ship)
@@ -42,23 +50,26 @@ func _ready() -> void:
 
 func start_turn():
 	turn_count += 1
+	
+	# reset energy and start next turn pattern for enemy ship
 	set_energy(turn_energy)
 	enemy_ship.start_turn(turn_count)
 
 func set_energy(amount: int):
 	energy = amount
+	energy_label.text = str(energy)
 
 func _on_enemy_ship_finished_start_turn() -> void:
-	draw_cards(draw_count)
-	enable_input(true)
+	# draw 5 cards
+	turn_draw.perform()
 
+func _on_turn_draw_completed():
+	enable_input(true)
+	
 func enable_input(enabled: bool):
 	Player.fight_input_enabled = enabled
 	# force refresh of move indicators
 	player_ship.set_status(Status.Type.EVADE, player_ship.get_evade())
-
-func draw_cards(amount: int):
-	pass
 	
 func _process(_delta) -> void:
 	# check for end turn input

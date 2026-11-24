@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CardDefinitions" format=3 uid="uid://jfg3jvogrcr3"]
 
 [ext_resource type="Script" uid="uid://dp1vto2fw5tb1" path="res://cards/card_definition.gd" id="1_75jps"]
-[ext_resource type="Script" uid="uid://xf5dwlcul387" path="res://cards/card_definitions.gd" id="2_ji6hx"]
+[ext_resource type="Script" uid="uid://xf5dwlcul387" path="res://cards/card_library.gd" id="2_ji6hx"]
 
 [sub_resource type="Resource" id="Resource_4jl1m"]
 script = ExtResource("1_75jps")

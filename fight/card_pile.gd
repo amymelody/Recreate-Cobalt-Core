@@ -18,3 +18,7 @@ func add_card(card: Card):
 func clear():
 	super()
 	count_label.text = "0"
+
+func move_last_card_to(other_sequence: CardSequence):
+	super(other_sequence)
+	count_label.text = str(cards.size())

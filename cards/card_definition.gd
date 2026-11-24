@@ -21,7 +21,8 @@ var action_parsers: Dictionary[String, ActionParser] = {
 	"attack": Attack.Parser.new(),
 	"evade": Evade.Parser.new(),
 	"shield": Shield.Parser.new(),
-	"powerdrive": Powerdrive.Parser.new()
+	"powerdrive": Powerdrive.Parser.new(),
+	"draw": Draw.Parser.new()
 }
 
 func validate() -> bool:
