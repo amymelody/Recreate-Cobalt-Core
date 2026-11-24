@@ -16,5 +16,5 @@ func perform():
 	if source_ship == null:
 		printerr("Cannot perform StatusBuff without source ship")
 	else:
-		source_ship.set_status(status, source_ship._statuses.get(status, 0) + amount)
+		source_ship.set_status(status, source_ship._statuses.get(status, 0) + get_amount())
 	completed.emit()

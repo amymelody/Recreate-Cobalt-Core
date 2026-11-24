@@ -20,5 +20,5 @@ func perform():
 	if source_ship == null:
 		printerr("Cannot perform Shield without source ship")
 	else:
-		source_ship.set_shield(source_ship._shield + amount)
+		source_ship.set_shield(source_ship._shield + get_amount())
 	completed.emit()

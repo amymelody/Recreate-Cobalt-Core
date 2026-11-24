@@ -95,15 +95,14 @@ func _process(_delta) -> void:
 		
 		var evade = player_ship.get_evade()
 		if evade > 0:
-			# move enemy ship instead of player, so UI can remain separate from player ship
-			if Input.is_action_just_pressed('move_left') && enemy_ship.move_right():
+			if Input.is_action_just_pressed('move_left') && player_ship.move(-1):
 				player_ship.set_status(Status.Type.EVADE, evade - 1)
 				enable_input(false)
-				enemy_ship.connect("move_completed", _on_move_from_input_completed)
-			elif Input.is_action_just_pressed('move_right') && enemy_ship.move_left():
+				player_ship.connect("move_completed", _on_move_from_input_completed)
+			elif Input.is_action_just_pressed('move_right') && player_ship.move(1):
 				player_ship.set_status(Status.Type.EVADE, evade - 1)
 				enable_input(false)
-				enemy_ship.connect("move_completed", _on_move_from_input_completed)
+				player_ship.connect("move_completed", _on_move_from_input_completed)
 		
 		if Input.is_action_just_pressed("select") && active_card != null:
 			hand_remove_completed = false
@@ -115,7 +114,7 @@ func _process(_delta) -> void:
 				active_card.trigger_actions()
 
 func _on_move_from_input_completed():
-	enemy_ship.disconnect("move_completed", _on_move_from_input_completed)
+	player_ship.disconnect("move_completed", _on_move_from_input_completed)
 	enable_input(true)
 
 var hand_remove_completed: bool

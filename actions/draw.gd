@@ -31,7 +31,7 @@ func perform():
 		printerr("Cannot perform Draw without source ship")
 		return
 	
-	draw_remaining = amount
+	draw_remaining = get_amount()
 	
 	# draw one card at a time
 	draw_one()

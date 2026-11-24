@@ -75,22 +75,13 @@ func _ready() -> void:
 signal move_completed
 var move_tween: Tween
 
-func move_left() -> bool:
+func move(amount: int) -> bool:
 	if move_tween != null && move_tween.is_running():
 		return false
 	
-	tween_to_position(position[0] - Constants.SHIP_PART_SPACING)
+	tween_to_position(position[0] + Constants.SHIP_PART_SPACING * amount)
 	for part in parts:
-		part.set_global_pos(part._global_pos - 1)
-	return true
-
-func move_right() -> bool:
-	if move_tween != null && move_tween.is_running():
-		return false
-	
-	tween_to_position(position[0] + Constants.SHIP_PART_SPACING)
-	for part in parts:
-		part.set_global_pos(part._global_pos + 1)
+		part.set_global_pos(part._global_pos + amount)
 	return true
 
 func tween_to_position(pos_x: float):

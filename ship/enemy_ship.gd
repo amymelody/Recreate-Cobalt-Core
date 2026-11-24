@@ -39,10 +39,10 @@ func move_to_player():
 
 func increment_move_to_player():
 	if cannon_pos > target_pos:
-		move_left()
+		move(-1)
 		cannon_pos -= 1
 	elif cannon_pos < target_pos:
-		move_right()
+		move(1)
 		cannon_pos += 1
 	else:
 		moving_to_player = false
