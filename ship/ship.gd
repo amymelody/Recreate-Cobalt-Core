@@ -19,6 +19,8 @@ var _statuses: Dictionary[Status.Type, int]
 func set_hull(amount: int):
 	_hull = mini(amount, max_hull)
 	hull_changed.emit(_hull)
+	if is_dead():
+		explosion_particles.emitting = true
 
 func set_shield(amount: int):
 	_shield = mini(amount, max_shield)
@@ -44,6 +46,7 @@ func get_powerdrive() -> int:
 var parts: Array[ShipPart]
 var target_ship: Ship
 var animation_player: AnimationPlayer
+var explosion_particles: CPUParticles2D
 
 func sort_parts(a: ShipPart, b: ShipPart) -> bool:
 	if a._global_pos < b._global_pos:
@@ -62,6 +65,9 @@ func _ready() -> void:
 
 	animation_player = $AnimationPlayer
 	animation_player.connect("animation_finished", _on_animation_finished)
+	explosion_particles = $ExplosionParticles
+	explosion_particles.connect("finished", _on_explosion_particles_finished)
+	
 	set_temp_shield(0)
 	parts.clear()
 	for child in $Parts.get_children():
@@ -119,5 +125,9 @@ func take_damage(hit_pos: int, damage: int):
 		take_damage_finished.emit()
 
 func _on_animation_finished(anim_name: StringName):
-	if anim_name == Constants.SHIP_HIT_ANIM_NAME:
+	if anim_name == Constants.SHIP_HIT_ANIM_NAME && !explosion_particles.emitting:
+		take_damage_finished.emit()
+
+func _on_explosion_particles_finished():
+	if !animation_player.is_playing():
 		take_damage_finished.emit()

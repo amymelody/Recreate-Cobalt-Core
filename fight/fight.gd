@@ -1,6 +1,8 @@
 class_name Fight
 extends Node2D
 
+@export var completion_scene: PackedScene = load("res://completion/completion.tscn")
+
 @export var init_shield := 1
 @export var init_evade := 1
 @export var turn_energy := 3
@@ -132,6 +134,10 @@ func _on_card_actions_completed(card: Card):
 	card_actions_completed = true
 	if hand_remove_completed:
 		enable_input(true)
+	
+	# if enemy hull reaches 0, end the fight (end the run for now since there's only one fight)
+	if enemy_ship.is_dead():
+		end_run(true)
 
 func end_turn():
 	enable_input(false)
@@ -145,6 +151,9 @@ func _on_hand_clear_completed():
 
 func _on_enemy_ship_finished_end_turn() -> void:
 	# if player hull reaches 0, the run ends
+	if player_ship.is_dead():
+		end_run(false)
+		return
 	
 	# clear player and enemy temp shield
 	player_ship.set_temp_shield(0)
@@ -152,3 +161,8 @@ func _on_enemy_ship_finished_end_turn() -> void:
 	
 	# go to next turn
 	start_turn()
+
+func end_run(victory: bool):
+	Player.victory = victory
+	Player.turn_count = turn_count
+	get_tree().change_scene_to_packed(completion_scene)

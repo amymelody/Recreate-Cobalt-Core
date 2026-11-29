@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2i7drldgv4je"]
+
+[sub_resource type="Curve" id="Curve_ma42w"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.16883111), 0.0, 0.96242106, 0, 0, Vector2(1, 0.8831168), 0.7935741, 0.0, 0, 0]
+point_count = 2
+
+[node name="ExplosionParticles" type="CPUParticles2D" unique_id=2076501644]
+emitting = false
+amount = 12
+lifetime = 0.7
+one_shot = true
+randomness = 0.22
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 143.35
+initial_velocity_max = 204.8
+scale_amount_min = 45.0
+scale_amount_max = 80.0
+color = Color(1, 0.8926667, 0.86, 1)
+hue_variation_min = 0.14
+hue_variation_max = 0.23
+hue_variation_curve = SubResource("Curve_ma42w")

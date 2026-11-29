@@ -54,6 +54,11 @@ func _trigger_next_action():
 	action.perform()
 
 func _on_action_completed():
-	actions[next_action_index].disconnect("completed", _on_action_completed)
-	next_action_index += 1
+	var action = actions[next_action_index]
+	action.disconnect("completed", _on_action_completed)
+	# if target died, force end of actions
+	if action.source_ship != null && action.source_ship.target_ship.is_dead():
+		next_action_index = actions.size()
+	else:
+		next_action_index += 1
 	_trigger_next_action()

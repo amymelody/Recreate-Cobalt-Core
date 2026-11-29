@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://brw8pqt2w5acp" path="res://ship/visuals/player_ship_part.tscn" id="7_fo7ma"]
 [ext_resource type="PackedScene" uid="uid://ux834u8kero3" path="res://ship/visuals/player_ship_missile_bay.tscn" id="8_ma42w"]
 [ext_resource type="PackedScene" uid="uid://bsnt1ccqsldfy" path="res://ship/visuals/player_ship_cannon.tscn" id="9_42xhb"]
+[ext_resource type="PackedScene" uid="uid://b2i7drldgv4je" path="res://ship/visuals/explosion_particles.tscn" id="12_42xhb"]
 
 [node name="Mockup" type="Node2D" unique_id=1313476720]
 
@@ -83,3 +84,5 @@ position = Vector2(0, 15)
 
 [node name="Statuses" type="Node2D" parent="PlayerShip/UI" unique_id=1999962177]
 position = Vector2(0, 40)
+
+[node name="ExplosionParticles" parent="PlayerShip" unique_id=2076501644 instance=ExtResource("12_42xhb")]

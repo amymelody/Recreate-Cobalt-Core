@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://mch5ptpmw1d7" path="res://ship/enemy_ship.gd" id="1_hxqy0"]
 [ext_resource type="PackedScene" uid="uid://d4nfbdmvnxfuw" path="res://ship/enemy_ship_part.tscn" id="2_nqnkg"]
 [ext_resource type="PackedScene" uid="uid://duoj64napw03w" path="res://ship/ship_ui.tscn" id="3_do3lc"]
+[ext_resource type="PackedScene" uid="uid://b2i7drldgv4je" path="res://ship/visuals/explosion_particles.tscn" id="4_nqnkg"]
 
 [sub_resource type="Animation" id="Animation_do3lc"]
 resource_name = "hit"
@@ -27,7 +28,6 @@ _data = {
 
 [node name="EnemyShip" type="Node2D" unique_id=957264511]
 script = ExtResource("1_hxqy0")
-initial_shield = 1
 
 [node name="Parts" type="Node2D" parent="." unique_id=1170561383]
 
@@ -52,3 +52,5 @@ local_pos = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2101876329]
 libraries/ = SubResource("AnimationLibrary_nqnkg")
+
+[node name="ExplosionParticles" parent="." unique_id=2076501644 instance=ExtResource("4_nqnkg")]
